@@ -1,0 +1,185 @@
+/* 铁馆 FITFORGE 全局视觉：硬朗工业风 / 近黑底 / 荧光黄绿 */
+page {
+    --bg: #0b0c0e;
+    --panel: #141619;
+    --panel-2: #1c1f24;
+    --line: #2b2f36;
+    --line-soft: #20242a;
+    --acid: #d6ff3f;
+    --acid-dim: rgba(214, 255, 63, 0.12);
+    --red: #ff4d4f;
+    --text: #f2f4f5;
+    --muted: #8b929c;
+    background: #0b0c0e;
+    color: #f2f4f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+view, text, input, textarea, button {
+    box-sizing: border-box;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 0 0 40rpx;
+    background: #0b0c0e;
+}
+
+/* 顶部品牌区 */
+.hero {
+    position: relative;
+    padding: 40rpx 32rpx 36rpx;
+    background: linear-gradient(135deg, #16191d 0%, #0b0c0e 70%);
+    border-bottom: 1rpx solid #2b2f36;
+    overflow: hidden;
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    right: -40rpx;
+    top: -40rpx;
+    width: 220rpx;
+    height: 220rpx;
+    border: 24rpx solid rgba(214, 255, 63, 0.06);
+    transform: rotate(45deg);
+}
+.hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+}
+.brand-mark {
+    width: 40rpx;
+    height: 40rpx;
+    background: var(--acid);
+    clip-path: polygon(0 0, 100% 0, 100% 62%, 62% 100%, 0 100%);
+}
+.brand-name {
+    font-size: 30rpx;
+    font-weight: 800;
+    letter-spacing: 4rpx;
+    color: #f2f4f5;
+}
+.brand-sub {
+    font-size: 20rpx;
+    letter-spacing: 2rpx;
+    color: var(--muted);
+}
+.hero-title {
+    margin-top: 30rpx;
+    font-size: 52rpx;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1rpx;
+}
+.hero-title .accent {
+    color: var(--acid);
+}
+.hero-desc {
+    margin-top: 12rpx;
+    font-size: 24rpx;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* 通用区块 */
+.section {
+    padding: 32rpx;
+}
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20rpx;
+}
+.section-title {
+    font-size: 30rpx;
+    font-weight: 800;
+    letter-spacing: 1rpx;
+}
+.section-title::before {
+    content: '';
+    display: inline-block;
+    width: 8rpx;
+    height: 30rpx;
+    margin-right: 14rpx;
+    vertical-align: -4rpx;
+    background: var(--acid);
+}
+.section-more {
+    font-size: 24rpx;
+    color: var(--muted);
+}
+
+/* 卡片 */
+.card {
+    background: var(--panel);
+    border: 1rpx solid var(--line);
+    border-radius: 4rpx;
+    padding: 28rpx;
+}
+
+/* 按钮 */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 88rpx;
+    border-radius: 4rpx;
+    font-size: 30rpx;
+    font-weight: 800;
+    letter-spacing: 2rpx;
+}
+.btn-primary {
+    background: var(--acid);
+    color: #0b0c0e;
+}
+.btn-ghost {
+    background: transparent;
+    color: var(--acid);
+    border: 1rpx solid var(--acid);
+}
+.btn-dark {
+    background: var(--panel-2);
+    color: #f2f4f5;
+    border: 1rpx solid var(--line);
+}
+.btn:active { opacity: 0.85; }
+
+/* 标签 */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6rpx 16rpx;
+    font-size: 22rpx;
+    color: var(--acid);
+    background: var(--acid-dim);
+    border: 1rpx solid rgba(214, 255, 63, 0.3);
+    border-radius: 2rpx;
+}
+.tag-muted {
+    color: var(--muted);
+    background: var(--panel-2);
+    border-color: var(--line);
+}
+
+/* 状态 */
+.state {
+    padding: 80rpx 32rpx;
+    text-align: center;
+    color: var(--muted);
+    font-size: 26rpx;
+}
+.state-title {
+    font-size: 32rpx;
+    color: #f2f4f5;
+    font-weight: 700;
+    margin-bottom: 16rpx;
+}
+.divider {
+    height: 1rpx;
+    background: var(--line);
+    margin: 24rpx 0;
+}
+.muted { color: var(--muted); }
+.acid { color: var(--acid); }

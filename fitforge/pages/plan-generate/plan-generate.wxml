@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="pg-hero">
+    <view class="pg-title">AI <text class="acid">训练计划</text></view>
+    <view class="pg-desc">根据你的身体数据与训练诉求定制</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">数据确认</view>
+    <view class="card summary" wx:if="{{profile}}">
+      <view class="sum-row"><text>目标</text><text class="acid">{{profile.goal || '--'}}</text></view>
+      <view class="sum-row"><text>每周训练</text><text>{{profile.weekly_days || '--'}} 天</text></view>
+      <view class="sum-row"><text>单次时长</text><text>{{profile.session_minutes || '--'}} 分钟</text></view>
+      <view class="sum-row"><text>强度</text><text>{{profile.intensity || '--'}}</text></view>
+      <view class="sum-row"><text>伤病史</text><text>{{profile.injury === '有' ? profile.injury_detail : '无'}}</text></view>
+    </view>
+    <view class="card no-profile" wx:else bindtap="goEdit">
+      <view>尚未建立训练档案</view>
+      <view class="acid">先去填写身体数据与诉求 →</view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{profile}}">
+    <view class="btn btn-primary" bindtap="generate" disabled="{{generating}}">{{generating ? '正在生成计划…' : '生成我的训练计划'}}</view>
+    <view class="pg-tip">AI 会结合你的体态分析结果，输出每周动作安排</view>
+  </view>
+
+  <view class="section" wx:if="{{result}}">
+    <view class="section-title">生成结果</view>
+    <view class="card preview">
+      <view class="pv-title">{{result.title}}</view>
+      <view class="pv-overview">{{result.overview}}</view>
+      <view class="pv-days">{{result.days.length}} 个训练日 · 每周</view>
+      <view class="btn btn-ghost pv-btn" bindtap="goDetail">查看完整计划 →</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,89 @@
+<view class="page">
+  <view class="form-hero">
+    <view class="fh-title">建立训练档案</view>
+    <view class="fh-desc">数据越准确，计划与分析越贴合你</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">基础数据</view>
+    <view class="form-card">
+      <view class="field">
+        <view class="field-label">性别</view>
+        <view class="chips">
+          <view class="chip {{form.gender === item ? 'chip-active' : ''}}" wx:for="{{genders}}" wx:key="*this" data-k="gender" data-v="{{item}}" bindtap="onChip">{{item}}</view>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field field-half">
+          <view class="field-label">年龄</view>
+          <input class="input" type="number" placeholder="如 25" value="{{form.age}}" data-k="age" bindinput="onInput" />
+        </view>
+        <view class="field field-half">
+          <view class="field-label">身高 cm</view>
+          <input class="input" type="number" placeholder="如 175" value="{{form.height}}" data-k="height" bindinput="onInput" />
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field field-half">
+          <view class="field-label">体重 kg</view>
+          <input class="input" type="digit" placeholder="如 70" value="{{form.weight}}" data-k="weight" bindinput="onInput" />
+        </view>
+        <view class="field field-half">
+          <view class="field-label">体脂率 %</view>
+          <input class="input" type="digit" placeholder="如 18" value="{{form.body_fat}}" data-k="body_fat" bindinput="onInput" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">训练诉求</view>
+    <view class="form-card">
+      <view class="field">
+        <view class="field-label">训练目标</view>
+        <view class="chips">
+          <view class="chip {{form.goal === item ? 'chip-active' : ''}}" wx:for="{{goals}}" wx:key="*this" data-k="goal" data-v="{{item}}" bindtap="onChip">{{item}}</view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">训练经验</view>
+        <view class="chips">
+          <view class="chip {{form.experience === item ? 'chip-active' : ''}}" wx:for="{{experiences}}" wx:key="*this" data-k="experience" data-v="{{item}}" bindtap="onChip">{{item}}</view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">每周训练天数</view>
+        <view class="chips">
+          <view class="chip {{form.weekly_days === item ? 'chip-active' : ''}}" wx:for="{{dayOptions}}" wx:key="*this" data-k="weekly_days" data-v="{{item}}" bindtap="onChip">{{item}} 天</view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">单次时长</view>
+        <view class="chips">
+          <view class="chip {{form.session_minutes === item ? 'chip-active' : ''}}" wx:for="{{minuteOptions}}" wx:key="*this" data-k="session_minutes" data-v="{{item}}" bindtap="onChip">{{item}} 分钟</view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">训练强度</view>
+        <view class="chips">
+          <view class="chip {{form.intensity === item ? 'chip-active' : ''}}" wx:for="{{intensities}}" wx:key="*this" data-k="intensity" data-v="{{item}}" bindtap="onChip">{{item}}</view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">是否有伤</view>
+        <view class="chips">
+          <view class="chip {{form.injury === item ? 'chip-active' : ''}}" wx:for="{{injuries}}" wx:key="*this" data-k="injury" data-v="{{item}}" bindtap="onChip">{{item}}</view>
+        </view>
+      </view>
+      <view class="field" wx:if="{{form.injury === '有'}}">
+        <view class="field-label">伤情说明（如：右膝半月板旧伤，避免深蹲跳跃）</view>
+        <textarea class="textarea" placeholder="请描述受伤部位与需规避的动作" value="{{form.injury_detail}}" data-k="injury_detail" bindinput="onInput" />
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="btn btn-primary" bindtap="save">保存档案</view>
+    <view class="save-tip">保存后即可生成专属训练计划</view>
+  </view>
+</view>

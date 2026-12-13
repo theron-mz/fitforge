@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/community/community",
+    "pages/exercises/exercises",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/profile-edit/profile-edit",
+    "pages/analysis/analysis",
+    "pages/plan-generate/plan-generate",
+    "pages/plan-detail/plan-detail",
+    "pages/exercise-detail/exercise-detail",
+    "pages/post-detail/post-detail",
+    "pages/messages/messages"
+  ],
+  "window": {
+    "navigationBarTitleText": "铁馆 FITFORGE",
+    "navigationBarBackgroundColor": "#0B0C0E",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0B0C0E",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#7A7F88",
+    "selectedColor": "#D6FF3F",
+    "backgroundColor": "#101215",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "今日" },
+      { "pagePath": "pages/community/community", "text": "社区" },
+      { "pagePath": "pages/exercises/exercises", "text": "动作库" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

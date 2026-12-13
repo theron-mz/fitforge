@@ -1,0 +1,39 @@
+@import "../../app.wxss";
+
+.pd-hero { padding: 40rpx 32rpx 28rpx; border-bottom: 1rpx solid var(--line); }
+.pd-title { font-size: 40rpx; font-weight: 900; line-height: 1.3; }
+.pd-desc { margin-top: 12rpx; font-size: 24rpx; color: var(--muted); }
+.state-error { padding-top: 120rpx; }
+
+.plan-item {
+    background: var(--panel); border: 1rpx solid var(--line);
+    border-left: 8rpx solid var(--acid); padding: 24rpx 28rpx; margin-bottom: 16rpx;
+}
+.pi-top { display: flex; justify-content: space-between; align-items: center; }
+.pi-title { font-size: 30rpx; font-weight: 800; }
+.pi-del { font-size: 22rpx; color: var(--muted); padding: 8rpx; }
+.pi-meta { margin-top: 12rpx; font-size: 24rpx; color: #cfd4d9; }
+.pi-time { margin-top: 8rpx; font-size: 20rpx; color: var(--muted); }
+.new-plan { margin-top: 24rpx; }
+
+.overview { font-size: 26rpx; line-height: 1.7; color: #cfd4d9; }
+
+.day-head { display: flex; align-items: center; gap: 14rpx; }
+.day-badge {
+    font-size: 18rpx; font-weight: 800; color: #0b0c0e;
+    background: var(--acid); padding: 6rpx 12rpx;
+}
+.day-name { font-size: 30rpx; font-weight: 800; }
+.focus { margin: 14rpx 0 18rpx; font-size: 24rpx; color: var(--muted); }
+
+.move {
+    display: flex; gap: 18rpx; align-items: flex-start;
+    background: var(--panel); border: 1rpx solid var(--line);
+    padding: 22rpx 24rpx; margin-bottom: 12rpx;
+}
+.move-index { font-size: 28rpx; font-weight: 900; color: var(--acid); font-family: monospace; }
+.move-main { flex: 1; }
+.move-name { font-size: 28rpx; font-weight: 700; }
+.move-meta { margin-top: 8rpx; font-size: 22rpx; color: var(--acid); }
+.move-tip { margin-top: 10rpx; font-size: 22rpx; color: var(--muted); line-height: 1.6; }
+.note { font-size: 24rpx; color: #cfd4d9; line-height: 1.8; }

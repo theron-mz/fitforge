@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>铁馆 FITFORGE · 本地版</title>
+<style>
+:root{--bg:#0b0c0e;--panel:#141619;--panel2:#1c1f24;--line:#2b2f36;--line-soft:#20242a;--acid:#d6ff3f;--acid-dim:rgba(214,255,63,.12);--text:#f2f4f5;--muted:#8b929c;--red:#ff4d4f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#050608;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.phone{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:120px;box-shadow:0 0 60px rgba(0,0,0,.6)}
+.navbar{position:sticky;top:0;z-index:20;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#0b0c0e;border-bottom:1px solid var(--line);font-size:15px;font-weight:800;letter-spacing:1px}
+.navbar .side{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0}
+.hero{padding:24px 20px 20px;background:linear-gradient(135deg,#16191d,#0b0c0e);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-30px;top:-30px;width:150px;height:150px;border:16px solid rgba(214,255,63,.06);transform:rotate(45deg)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:22px;height:22px;background:var(--acid);clip-path:polygon(0 0,100% 0,100% 62%,62% 100%,0 100%)}
+.brand-name{font-size:16px;font-weight:900;letter-spacing:3px}
+.brand-sub{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:2px}
+.hero-title{margin-top:18px;font-size:28px;font-weight:900;line-height:1.15}
+.accent{color:var(--acid)}
+.hero-desc{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.6}
+.section{padding:18px 20px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-title{font-size:16px;font-weight:800;letter-spacing:1px}
+.sec-title::before{content:'';display:inline-block;width:5px;height:16px;margin-right:9px;vertical-align:-2px;background:var(--acid)}
+.sec-more{font-size:12px;color:var(--acid);cursor:pointer}
+.metrics{display:flex;gap:8px}
+.metric{flex:1;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--line);padding:14px 6px;text-align:center}
+.metric.acid{border-top-color:var(--acid)}
+.metric-num{font-size:26px;font-weight:900;line-height:1;letter-spacing:-1px}
+.metric.acid .metric-num{color:var(--acid)}
+.metric-unit{margin-top:7px;font-size:10px;color:var(--muted)}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{display:inline-flex;padding:4px 9px;font-size:10px;color:var(--acid);background:var(--acid-dim);border:1px solid rgba(214,255,63,.3)}
+.tag.muted{color:var(--muted);background:var(--panel2);border-color:var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px}
+.plan-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acid);padding:14px}
+.plan-top{display:flex;align-items:center;gap:8px}
+.badge{font-size:9px;font-weight:800;color:#0b0c0e;background:var(--acid);padding:3px 6px}
+.plan-title{font-size:15px;font-weight:800;flex:1}
+.plan-meta{margin-top:9px;font-size:11px;color:var(--muted)}
+.plan-action{margin-top:12px;font-size:12px;color:var(--acid);font-weight:700;cursor:pointer}
+.empty-plan{text-align:center;padding:24px 16px;border:1px dashed var(--line);cursor:pointer}
+.empty-plus{width:44px;height:44px;line-height:40px;margin:0 auto 10px;border:2px dashed var(--acid);color:var(--acid);font-size:26px}
+.empty-title{font-size:15px;font-weight:700}
+.muted{color:var(--muted)}
+.entry-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.entry{width:calc(50% - 4px);background:var(--panel);border:1px solid var(--line);padding:14px;cursor:pointer}
+.entry:active{border-color:var(--acid)}
+.entry-icon{font-size:24px;color:var(--acid);line-height:1}
+.entry-name{margin-top:9px;font-size:14px;font-weight:800}
+.entry-desc{margin-top:3px;font-size:10px;color:var(--muted)}
+.ch-title{font-size:20px;font-weight:900;letter-spacing:1px}
+.ch-sub{margin-top:6px;font-size:11px;color:var(--muted)}
+.task-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acid);padding:14px}
+.task-top{display:flex;align-items:center;gap:8px}
+.task-name{font-size:15px;font-weight:800;flex:1}
+.task-count{font-size:10px;color:var(--acid)}
+.task-desc{margin-top:9px;font-size:11px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;height:40px;border-radius:3px;font-size:14px;font-weight:800;letter-spacing:1px;cursor:pointer;border:none;width:100%}
+.btn-primary{background:var(--acid);color:#0b0c0e}
+.btn-ghost{background:transparent;color:var(--acid);border:1px solid var(--acid)}
+.btn-dark{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn-danger{background:transparent;color:var(--red);border:1px solid var(--red)}
+.btn-sm{height:32px;font-size:12px;width:auto;padding:0 14px}
+.task-btn{margin-top:12px}
+.post{background:var(--panel);border:1px solid var(--line);padding:14px;margin-bottom:10px}
+.post-head{display:flex;align-items:center;gap:9px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--acid-dim);border:1px solid var(--acid);color:var(--acid);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.post-author{flex:1}
+.post-name{font-size:13px;font-weight:700}
+.post-time{font-size:10px;color:var(--muted);margin-top:2px}
+.post-type{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:3px 7px}
+.post-content{margin-top:10px;font-size:13px;line-height:1.7;color:#dfe3e7;white-space:pre-wrap;word-break:break-word}
+.post-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.post-actions{display:flex;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);gap:24px;font-size:11px;color:var(--muted)}
+.post-actions span{cursor:pointer}
+.fab{position:fixed;right:18px;bottom:80px;width:48px;height:48px;border-radius:50%;background:var(--acid);color:#0b0c0e;font-size:28px;font-weight:300;line-height:46px;text-align:center;box-shadow:0 6px 20px rgba(214,255,63,.25);z-index:15;cursor:pointer}
+.cats{display:flex;flex-wrap:wrap;gap:7px;padding:14px 20px 0}
+.cat{padding:7px 13px;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);cursor:pointer}
+.cat.active{color:#0b0c0e;background:var(--acid);border-color:var(--acid);font-weight:800}
+.ex-item{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.ex-index{font-size:14px;font-weight:900;color:var(--acid);font-family:monospace}
+.ex-main{flex:1}
+.ex-name{font-size:14px;font-weight:700}
+.ex-meta{margin-top:3px;font-size:10px;color:var(--muted)}
+.ex-arrow{font-size:20px;color:var(--muted)}
+.ph-user{display:flex;align-items:center;gap:14px}
+.ph-avatar{width:58px;height:58px;border-radius:50%;background:var(--acid);color:#0b0c0e;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.ph-name{font-size:18px;font-weight:800}
+.ph-sub{margin-top:4px;font-size:10px;color:var(--muted)}
+.stat-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stat{width:calc(50% - 4px);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--acid);padding:14px}
+.stat:nth-child(3),.stat:nth-child(4){border-top-color:var(--line)}
+.stat-num{font-size:26px;font-weight:900;line-height:1}
+.stat-label{margin-top:7px;font-size:10px;color:var(--muted)}
+.menu{margin-top:10px;border:1px solid var(--line);background:var(--panel)}
+.menu-item{display:flex;align-items:center;justify-content:space-between;padding:14px;font-size:13px;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.menu-item:last-child{border-bottom:none}
+.menu-arrow{color:var(--acid);font-size:18px}
+.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;height:60px;display:flex;background:#101215;border-top:1px solid var(--line);z-index:30}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#7a7f88;font-size:10px;cursor:pointer}
+.tab.active{color:var(--acid)}
+.tab-icon{font-size:18px;line-height:1}
+.page{display:none}
+.page.active{display:block}
+.notice{margin:14px 20px 0;padding:10px 12px;background:rgba(214,255,63,.06);border:1px solid rgba(214,255,63,.25);font-size:10px;color:#aab0b8;line-height:1.6}
+.notice b{color:var(--acid)}
+/* 弹层 */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.mask.show{display:flex}
+.sheet{width:100%;max-width:430px;background:var(--panel);border-top:2px solid var(--acid);padding:20px;max-height:88vh;overflow-y:auto}
+.sheet-title{font-size:18px;font-weight:800;margin-bottom:16px}
+.field{margin-bottom:14px}
+.label{font-size:12px;color:var(--muted);margin-bottom:6px;display:block}
+.input,.select,.textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 12px;font-size:14px;border-radius:2px;font-family:inherit}
+.textarea{min-height:90px;resize:vertical}
+.row2{display:flex;gap:10px}.row2>*{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:7px 12px;font-size:12px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);cursor:pointer}
+.chip.active{color:#0b0c0e;background:var(--acid);border-color:var(--acid);font-weight:800}
+.btn-row{display:flex;gap:10px;margin-top:18px}
+.btn-row>*{flex:1}
+.day-block{margin-bottom:16px;border:1px solid var(--line);background:var(--panel)}
+.day-head{display:flex;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid var(--line)}
+.day-badge{font-size:9px;font-weight:800;color:#0b0c0e;background:var(--acid);padding:3px 7px}
+.day-name{font-size:13px;font-weight:800}
+.focus{padding:8px 13px 0;font-size:11px;color:var(--muted)}
+.move{display:flex;gap:11px;padding:10px 13px;border-top:1px solid var(--line-soft)}
+.move-index{font-size:13px;font-weight:900;color:var(--acid);font-family:monospace}
+.move-main{flex:1}
+.move-name{font-size:13px;font-weight:700}
+.move-meta{margin-top:4px;font-size:11px;color:var(--acid)}
+.move-tip{margin-top:5px;font-size:10px;color:var(--muted);line-height:1.5}
+.empty-state{text-align:center;padding:50px 20px;color:var(--muted);font-size:12px}
+.empty-state b{display:block;color:var(--text);font-size:15px;margin-bottom:8px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#22262c;border:1px solid var(--line);color:var(--text);padding:10px 18px;font-size:12px;border-radius:3px;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+.local-badge{display:inline-block;font-size:9px;color:var(--acid);border:1px solid var(--acid);padding:1px 5px;margin-left:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="navbar"><span>铁馆 <span class="accent">FITFORGE</span></span><span class="side">本地版 · 数据存本机</span></div>
+  <div class="notice">这是 <b>本地版</b>：无需网络、无需微信，数据保存在这台设备的浏览器里。换设备或清浏览器数据会丢失，可在「我的」里导出备份。</div>
+
+  <!-- 今日 -->
+  <div class="page active" id="page-today">
+    <div class="hero">
+      <div class="brand"><div class="brand-mark"></div><div><div class="brand-name">FITFORGE</div><div class="brand-sub">TRAIN · TRACK · TRANSFORM</div></div></div>
+      <div class="hero-title" id="greeting">今天，<span class="accent">练起来</span></div>
+      <div class="hero-desc">记录身体数据，生成训练计划，向更强的自己进发。</div>
+    </div>
+    <div class="section">
+      <div class="sec-head"><div class="sec-title">身体数据</div><div class="sec-more" onclick="openProfileForm()">编辑 ›</div></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="strip" id="profileStrip"></div>
+    </div>
+    <div class="section">
+      <div class="sec-head"><div class="sec-title">今日计划</div><div class="sec-more" onclick="go('plan')">全部 ›</div></div>
+      <div id="planBox"></div>
+    </div>
+    <div class="section" id="checkinSection" style="display:none">
+      <div class="task-card">
+        <div class="task-top"><span class="badge">TODAY</span><span class="task-name">今日打卡</span><span class="task-count" id="todayCountText"></span></div>
+        <div class="task-desc" id="checkinDesc">记录今天的训练，坚持就是胜利。</div>
+        <button class="btn btn-primary task-btn" onclick="doCheckin()">完成训练 · 打卡</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-title">快速入口</div>
+      <div class="entry-grid">
+        <div class="entry" onclick="go('analysis')"><div class="entry-icon">◈</div><div class="entry-name">体态记录</div><div class="entry-desc">拍照存档 + 数据</div></div>
+        <div class="entry" onclick="go('community')"><div class="entry-icon">◉</div><div class="entry-name">训练社区</div><div class="entry-desc">分享与打卡</div></div>
+        <div class="entry" onclick="go('exercises')"><div class="entry-icon">▤</div><div class="entry-name">动作库</div><div class="entry-desc">标准动作查询</div></div>
+        <div class="entry" onclick="go('profile')"><div class="entry-icon">◐</div><div class="entry-name">我的数据</div><div class="entry-desc">统计与备份</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 社区 -->
+  <div class="page" id="page-community">
+    <div class="hero">
+      <div class="ch-title">FITNESS <span class="accent">COMMUNITY</span></div>
+      <div class="ch-sub">铁馆社区 · 一起练，一起变强</div>
+    </div>
+    <div class="section">
+      <div class="sec-head"><div class="sec-title">打卡任务</div></div>
+      <div class="task-card">
+        <div class="task-top"><span class="badge">DAILY</span><span class="task-name">今日训练打卡</span><span class="task-count" id="communityTodayCount"></span></div>
+        <div class="task-desc">完成训练后打卡，记录你的每一次坚持。</div>
+        <button class="btn btn-primary task-btn" onclick="doCheckin()">立即打卡</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-head"><div class="sec-title">动态广场</div><div class="sec-more" onclick="openPostForm()">+ 发布</div></div>
+      <div id="postList"></div>
+    </div>
+    <div class="fab" onclick="openPostForm()">+</div>
+  </div>
+
+  <!-- 动作库 -->
+  <div class="page" id="page-exercises">
+    <div class="hero">
+      <div class="ch-title">动作库 <span class="accent">LIBRARY</span></div>
+      <div class="ch-sub">标准动作 · 分类检索 · 自建动作</div>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="section">
+      <div class="sec-head"><div class="sec-title" id="exTitle">全部动作</div><div class="sec-more" onclick="openExerciseForm()">+ 自建动作</div></div>
+      <div id="exList"></div>
+    </div>
+  </div>
+
+  <!-- 我的 -->
+  <div class="page" id="page-profile">
+    <div class="hero">
+      <div class="ph-user"><div class="ph-avatar" id="phAvatar">铁</div><div><div class="ph-name">本地训练者</div><div class="ph-sub">数据存于本机浏览器 <span class="local-badge">LOCAL</span></div></div></div>
+    </div>
+    <div class="section">
+      <div class="sec-title">我的数据</div>
+      <div class="stat-grid" id="statGrid"></div>
+    </div>
+    <div class="section">
+      <div class="sec-title">功能</div>
+      <div class="menu">
+        <div class="menu-item" onclick="openProfileForm()"><span>身体数据与训练诉求</span><span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="go('analysis')"><span>体态记录</span><span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="genPlan()"><span>生成训练计划</span><span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="go('plan')"><span>我的训练计划</span><span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="exportData()"><span>导出数据备份</span><span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="document.getElementById('importFile').click()"><span>导入数据备份</span><span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="clearAll()"><span style="color:var(--red)">清空所有数据</span><span class="menu-arrow">›</span></div>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+    </div>
+    <div class="section"><div class="card muted" style="font-size:11px;line-height:1.7">本地版说明：所有数据仅保存在此浏览器（localStorage），不上传任何服务器，不联网也能用。AI 分析与微信登录仅在联网的小程序版提供。</div></div>
+  </div>
+
+  <!-- 计划详情（作为独立视图塞进今日页容器切换） -->
+  <div class="page" id="page-plan">
+    <div class="hero"><div class="ch-title">训练 <span class="accent">计划</span></div><div class="ch-sub" id="planSubtitle">按你的目标定制</div></div>
+    <div class="section" id="planDetail"></div>
+    <div class="section"><button class="btn btn-ghost" onclick="genPlan()">重新生成计划</button></div>
+  </div>
+
+  <!-- 体态记录 -->
+  <div class="page" id="page-analysis">
+    <div class="hero"><div class="ch-title">体态 <span class="accent">记录</span></div><div class="ch-sub">拍照存档 · 追踪变化（本地无 AI 分析）</div></div>
+    <div class="section">
+      <button class="btn btn-primary" onclick="openAnalysisForm()">+ 新增一条体态记录</button>
+    </div>
+    <div class="section">
+      <div class="sec-title">历史记录</div>
+      <div id="analysisList"></div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tab active" data-page="today"><div class="tab-icon">▦</div><div>今日</div></div>
+    <div class="tab" data-page="community"><div class="tab-icon">◉</div><div>社区</div></div>
+    <div class="tab" data-page="exercises"><div class="tab-icon">▤</div><div>动作库</div></div>
+    <div class="tab" data-page="profile"><div class="tab-icon">◐</div><div>我的</div></div>
+  </div>
+</div>
+
+<div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 本地存储层 ============ */
+var KEY='fitforge_local_v1';
+var DB={profile:null,plan:null,posts:[],checkins:[],exercises:[],analyses:[]};
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);Object.keys(DB).forEach(function(k){if(o[k]!==undefined)DB[k]=o[k]})}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('保存失败：存储空间不足')}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show')},1800)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function today(){return new Date().toISOString().slice(0,10)}
+function fmtDate(ts){if(!ts)return'';var d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function relTime(ts){if(!ts)return'';var h=Math.floor((Date.now()-ts)/3600000);if(h<1)return'刚刚';if(h<24)return h+' 小时前';var d=Math.floor(h/24);if(d<30)return d+' 天前';return fmtDate(ts)}
+
+/* ============ 内置动作库 ============ */
+var SEED=[
+['杠铃卧推','胸','杠铃','中级','仰卧推起杠铃，全面刺激胸大肌','肩胛收紧下沉，下放至乳线位置'],
+['上斜哑铃卧推','胸','哑铃','中级','针对上胸，塑造饱满胸型','椅背调至30-45度，控制下放'],
+['绳索夹胸','胸','绳索','初级','孤立胸肌中缝，刻画线条','手肘微屈固定，感受胸部挤压'],
+['俯卧撑','胸','自重','初级','经典自重推胸动作','身体保持一条直线，核心收紧'],
+['引体向上','背','自重','高级','背阔肌王牌动作','用背部发力带动，避免耸肩借力'],
+['高位下拉','背','器械','初级','打造背部宽度','肩胛先下沉再拉，胸部微挺'],
+['杠铃划船','背','杠铃','中级','增加背部厚度','上半身约45度，肘部贴近身体'],
+['坐姿绳索划船','背','绳索','初级','锤炼中背厚度','肩胛后缩，拉向下腹部'],
+['哑铃推举','肩','哑铃','中级','塑造肩部整体围度','核心收紧，避免腰部过度后仰'],
+['侧平举','肩','哑铃','初级','针对三角肌中束，加宽肩部','小重量多次数，微屈肘向两侧抬起'],
+['面拉','肩','绳索','初级','强化后束与肩袖健康','拉向眉心，肩胛后缩'],
+['杠铃深蹲','腿','杠铃','中级','腿部训练之王','膝盖对齐脚尖，下蹲至大腿平行'],
+['传统硬拉','腿','杠铃','高级','锤炼后链综合力量','背部挺直，杠铃贴近小腿上行'],
+['腿举','腿','器械','初级','安全大重量刺激股四头','下放到底部，起身不要锁死膝盖'],
+['保加利亚分腿蹲','腿','哑铃','中级','提升单腿力量与平衡','前脚掌发力，身体略前倾'],
+['杠铃弯举','手臂','杠铃','初级','肱二头肌经典动作','大臂固定，避免身体晃动借力'],
+['绳索下压','手臂','绳索','初级','孤立肱三头肌','肘部夹紧身体，充分伸直手臂'],
+['平板支撑','核心','自重','初级','提升核心稳定性','收紧臀部与腹部，避免塌腰'],
+['悬垂举腿','核心','自重','高级','主攻下腹力量','避免身体摆动借力，控制节奏'],
+['卷腹','核心','自重','初级','针对上腹部','下背贴地，用腹部力量卷起']
+];
+
+/* ============ 导航 ============ */
+var current='today';
+function go(page){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.dataset.page===page)});
+  current=page;window.scrollTo(0,0);renderAll();
+}
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){go(t.dataset.page)}});
+
+/* ============ 渲染 ============ */
+function renderAll(){renderToday();renderCommunity();renderExercises();renderProfile();renderPlan();renderAnalysis()}
+function renderToday(){
+  var p=DB.profile;
+  var bmi='--';
+  if(p&&p.height&&p.weight){var h=Number(p.height)/100;bmi=(Number(p.weight)/(h*h)).toFixed(1)}
+  document.getElementById('metrics').innerHTML=
+    '<div class="metric"><div class="metric-num">'+(p&&p.weight||'--')+'</div><div class="metric-unit">kg 体重</div></div>'+
+    '<div class="metric"><div class="metric-num">'+(p&&p.height||'--')+'</div><div class="metric-unit">cm 身高</div></div>'+
+    '<div class="metric acid"><div class="metric-num">'+bmi+'</div><div class="metric-unit">BMI 指数</div></div>';
+  var tags=[];
+  if(p){if(p.goal)tags.push('<span class="tag">目标 '+esc(p.goal)+'</span>');if(p.weeklyDays)tags.push('<span class="tag muted">每周 '+esc(p.weeklyDays)+' 练</span>');if(p.intensity)tags.push('<span class="tag muted">'+esc(p.intensity)+'强度</span>');if(p.injury==='有')tags.push('<span class="tag muted">有伤病史</span>')}
+  else tags.push('<span class="muted" style="font-size:11px">点击"编辑"录入身体数据 →</span>');
+  document.getElementById('profileStrip').innerHTML=tags.join('');
+  var pb=document.getElementById('planBox');
+  if(DB.plan){
+    pb.innerHTML='<div class="plan-card" onclick="go(\'plan\')"><div class="plan-top"><span class="badge">PLAN</span><span class="plan-title">'+esc(DB.plan.title)+'</span></div>'+
+      '<div class="plan-meta">'+esc(DB.plan.goal||'综合训练')+' · '+(DB.plan.days||[]).length+' 天/周 · 4 周</div>'+
+      '<div class="plan-overview muted" style="font-size:12px;margin-top:9px;line-height:1.6">'+esc(DB.plan.overview||'')+'</div>'+
+      '<div class="plan-action">查看训练计划 →</div></div>';
+    document.getElementById('checkinSection').style.display='';
+    var cnt=DB.checkins.filter(function(c){return c.date===today()}).length;
+    document.getElementById('todayCountText').textContent=cnt+' 次';
+  }else{
+    pb.innerHTML='<div class="empty-plan" onclick="genPlan()"><div class="empty-plus">+</div><div class="empty-title">生成我的训练计划</div><div class="muted" style="font-size:11px;margin-top:6px">先录入身体数据，本地即可生成</div></div>';
+    document.getElementById('checkinSection').style.display='none';
+  }
+  var hr=new Date().getHours();var part=hr<11?'早上':hr<18?'下午':'晚上';
+  document.getElementById('greeting').innerHTML=part+'，<span class="accent">练起来</span>';
+}
+function renderCommunity(){
+  var cnt=DB.checkins.filter(function(c){return c.date===today()}).length;
+  document.getElementById('communityTodayCount').textContent=cnt+' 次打卡';
+  var box=document.getElementById('postList');
+  if(!DB.posts.length){box.innerHTML='<div class="empty-state"><b>还没有动态</b>成为第一个分享训练成果的人</div>';return}
+  box.innerHTML=DB.posts.map(function(p){
+    var tags=(p.tags||'').split(/[\s,，]+/).filter(Boolean).map(function(t){return '<span class="tag muted">#'+esc(t)+'</span>'}).join('');
+    return '<div class="post"><div class="post-head"><div class="avatar">'+esc((p.author||'铁').charAt(0))+'</div><div class="post-author"><div class="post-name">'+esc(p.author||'本地训练者')+'</div><div class="post-time">'+relTime(p.ts)+'</div></div><span class="post-type">'+esc(p.type||'分享')+'</span></div>'+
+      '<div class="post-content">'+esc(p.content)+'</div>'+(tags?'<div class="post-tags">'+tags+'</div>':'')+
+      '<div class="post-actions"><span class="'+(p.liked?'accent':'')+'" onclick="toggleLike(\''+p.id+'\')">'+(p.liked?'♥':'♡')+' '+p.likes+'</span><span onclick="delPost(\''+p.id+'\')">删除</span></div></div>';
+  }).join('');
+}
+var currentCat='全部';
+function renderExercises(){
+  var cats=['全部','胸','背','肩','腿','手臂','核心'];
+  document.getElementById('cats').innerHTML=cats.map(function(c){return '<div class="cat '+(c===currentCat?'active':'')+'" onclick="setCat(\''+c+'\')">'+c+'</div>'}).join('');
+  var all=SEED.map(function(e){return{name:e[0],cat:e[1],eq:e[2],lv:e[3],desc:e[4],tip:e[5],custom:false}})
+    .concat(DB.exercises.map(function(e){return{name:e.name,cat:e.cat,eq:e.eq,lv:e.lv,desc:e.desc,tip:e.tip,custom:true,id:e.id}}));
+  var list=all.filter(function(e){return currentCat==='全部'||e.cat===currentCat});
+  document.getElementById('exTitle').textContent=(currentCat==='全部'?'全部':currentCat+'部')+'动作';
+  document.getElementById('exList').innerHTML=list.map(function(e,i){
+    return '<div class="ex-item" onclick="showExercise('+(e.custom?'\''+e.id+'\'':i)+')"><div class="ex-index">'+(i+1<10?'0':'')+(i+1)+'</div><div class="ex-main"><div class="ex-name">'+esc(e.name)+(e.custom?' <span class="tag" style="font-size:8px">自建</span>':'')+'</div><div class="ex-meta">'+esc(e.cat)+' · '+esc(e.eq)+' · '+esc(e.lv)+'</div></div><div class="ex-arrow">›</div></div>';
+  }).join('');
+}
+function renderProfile(){
+  document.getElementById('statGrid').innerHTML=
+    '<div class="stat"><div class="stat-num">'+(DB.profile?1:0)+'</div><div class="stat-label">身体档案</div></div>'+
+    '<div class="stat"><div class="stat-num">'+(DB.plan?1:0)+'</div><div class="stat-label">训练计划</div></div>'+
+    '<div class="stat"><div class="stat-num">'+DB.analyses.length+'</div><div class="stat-label">体态记录</div></div>'+
+    '<div class="stat"><div class="stat-num">'+DB.checkins.length+'</div><div class="stat-label">累计打卡</div></div>';
+}
+function renderPlan(){
+  var box=document.getElementById('planDetail');
+  if(!DB.plan){box.innerHTML='<div class="empty-state"><b>还没有训练计划</b>在"我的"里点"生成训练计划"</div>';return}
+  document.getElementById('planSubtitle').textContent=esc(DB.plan.goal||'综合训练')+' · '+(DB.plan.days||[]).length+' 天/周';
+  box.innerHTML='<div class="card muted" style="font-size:12px;line-height:1.7;margin-bottom:14px">'+esc(DB.plan.overview||'')+'</div>'+
+    (DB.plan.days||[]).map(function(d,i){
+      return '<div class="day-block"><div class="day-head"><span class="day-badge">DAY '+(i+1)+'</span><span class="day-name">'+esc(d.day||('第'+(i+1)+'天'))+'</span></div>'+
+        '<div class="focus">重点：'+esc(d.focus||'综合训练')+'</div>'+
+        (d.moves||[]).map(function(m,mi){return '<div class="move"><div class="move-index">'+(mi+1<10?'0':'')+(mi+1)+'</div><div class="move-main"><div class="move-name">'+esc(m.name)+'</div><div class="move-meta">'+esc(m.sets)+' × '+esc(m.reps)+' · 休息 '+esc(m.rest)+'</div>'+(m.tip?'<div class="move-tip">要点：'+esc(m.tip)+'</div>':'')+'</div></div>'}).join('')+'</div>';
+    }).join('');
+}
+function renderAnalysis(){
+  var box=document.getElementById('analysisList');
+  if(!DB.analyses.length){box.innerHTML='<div class="empty-state"><b>暂无记录</b>拍照存档，追踪训练变化</div>';return}
+  box.innerHTML=DB.analyses.map(function(a){
+    return '<div class="post"><div class="post-head"><div class="avatar">◈</div><div class="post-author"><div class="post-name">'+esc(a.part||'体态记录')+'</div><div class="post-time">'+fmtDate(a.ts)+'</div></div></div>'+
+      (a.note?'<div class="post-content">'+esc(a.note)+'</div>':'')+
+      '<div class="post-actions"><span onclick="delAnalysis(\''+a.id+'\')">删除</span></div></div>';
+  }).join('');
+}
+
+/* ============ 弹层表单 ============ */
+function openSheet(html){document.getElementById('sheet').innerHTML=html;document.getElementById('mask').classList.add('show')}
+function closeSheet(){document.getElementById('mask').classList.remove('show')}
+document.getElementById('mask').addEventListener('click',function(e){if(e.target===this)closeSheet()});
+function val(id){var el=document.getElementById(id);return el?el.value:''}
+function checkedChip(name){var el=document.querySelector('.chip[data-name="'+name+'"].active');return el?el.dataset.value:''}
+function bindChips(){document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){document.querySelectorAll('.chip[data-name="'+c.dataset.name+'"]').forEach(function(x){x.classList.remove('active')});c.classList.add('active')}})}
+
+function openProfileForm(){
+  var p=DB.profile||{};
+  openSheet('<div class="sheet-title">身体数据与训练诉求</div>'+
+    '<div class="field"><span class="label">性别</span><div class="chips"><span class="chip '+(p.gender!=='女'?'active':'')+'" data-name="gender" data-value="男">男</span><span class="chip '+(p.gender==='女'?'active':'')+'" data-name="gender" data-value="女">女</span></div></div>'+
+    '<div class="row2"><div class="field"><span class="label">身高 cm</span><input class="input" id="f_height" type="number" value="'+esc(p.height||'')+'" placeholder="175"></div><div class="field"><span class="label">体重 kg</span><input class="input" id="f_weight" type="number" step="0.1" value="'+esc(p.weight||'')+'" placeholder="70"></div></div>'+
+    '<div class="row2"><div class="field"><span class="label">体脂率 %</span><input class="input" id="f_bf" type="number" step="0.1" value="'+esc(p.bodyFat||'')+'" placeholder="18"></div><div class="field"><span class="label">年龄</span><input class="input" id="f_age" type="number" value="'+esc(p.age||'')+'" placeholder="25"></div></div>'+
+    '<div class="field"><span class="label">训练目标</span><div class="chips">'+['增肌','减脂','塑形','提升力量'].map(function(x){return '<span class="chip '+((p.goal||'增肌')===x?'active':'')+'" data-name="goal" data-value="'+x+'">'+x+'</span>'}).join('')+'</div></div>'+
+    '<div class="field"><span class="label">每周训练天数</span><div class="chips">'+[2,3,4,5,6].map(function(x){return '<span class="chip '+((p.weeklyDays||3)===x?'active':'')+'" data-name="days" data-value="'+x+'">'+x+' 天</span>'}).join('')+'</div></div>'+
+    '<div class="field"><span class="label">单次时长</span><div class="chips">'+[30,45,60,90].map(function(x){return '<span class="chip '+((p.minutes||45)===x?'active':'')+'" data-name="minutes" data-value="'+x+'">'+x+' 分钟</span>'}).join('')+'</div></div>'+
+    '<div class="field"><span class="label">训练强度</span><div class="chips">'+['低','中等','高'].map(function(x){return '<span class="chip '+((p.intensity||'中等')===x?'active':'')+'" data-name="intensity" data-value="'+x+'">'+x+'</span>'}).join('')+'</div></div>'+
+    '<div class="field"><span class="label">是否有伤</span><div class="chips"><span class="chip '+((p.injury||'无')==='无'?'active':'')+'" data-name="injury" data-value="无">无</span><span class="chip '+(p.injury==='有'?'active':'')+'" data-name="injury" data-value="有">有</span></div></div>'+
+    '<div class="field"><span class="label">伤情说明（如有）</span><input class="input" id="f_injuryDetail" value="'+esc(p.injuryDetail||'')+'" placeholder="如：右膝旧伤，避免深蹲跳跃"></div>'+
+    '<div class="btn-row"><button class="btn btn-dark" onclick="closeSheet()">取消</button><button class="btn btn-primary" onclick="saveProfile()">保存</button></div>');
+  bindChips();
+}
+function saveProfile(){
+  var height=val('f_height').trim(),weight=val('f_weight').trim();
+  if(!height||!weight){toast('请填写身高和体重');return}
+  var injury=checkedChip('injury')||'无';
+  var detail=val('f_injuryDetail').trim();
+  if(injury==='有'&&!detail){toast('请填写伤情说明');return}
+  DB.profile={gender:checkedChip('gender')||'男',height:height,weight:weight,bodyFat:val('f_bf').trim(),age:val('f_age').trim(),
+    goal:checkedChip('goal')||'增肌',weeklyDays:Number(checkedChip('days')||3),minutes:Number(checkedChip('minutes')||45),
+    intensity:checkedChip('intensity')||'中等',injury:injury,injuryDetail:detail};
+  save();closeSheet();renderAll();toast('档案已保存到本机');
+}
+function openPostForm(){
+  openSheet('<div class="sheet-title">发布动态</div>'+
+    '<div class="field"><span class="label">类型</span><div class="chips">'+['分享','打卡','提问'].map(function(x,i){return '<span class="chip '+(i===0?'active':'')+'" data-name="ptype" data-value="'+x+'">'+x+'</span>'}).join('')+'</div></div>'+
+    '<div class="field"><span class="label">内容 *</span><textarea class="textarea" id="p_content" placeholder="分享你的进步、心得或问题…"></textarea></div>'+
+    '<div class="field"><span class="label">标签（空格分隔）</span><input class="input" id="p_tags" placeholder="增肌 背部 打卡"></div>'+
+    '<div class="btn-row"><button class="btn btn-dark" onclick="closeSheet()">取消</button><button class="btn btn-primary" onclick="savePost()">发布</button></div>');
+  bindChips();
+}
+function savePost(){
+  var c=val('p_content').trim();if(!c){toast('请填写内容');return}
+  DB.posts.unshift({id:'p'+Date.now(),author:'本地训练者',type:checkedChip('ptype')||'分享',content:c,tags:val('p_tags').trim(),likes:0,liked:false,ts:Date.now()});
+  save();closeSheet();renderAll();toast('发布成功');
+}
+function toggleLike(id){var p=DB.posts.find(function(x){return x.id===id});if(!p)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;if(p.likes<0)p.likes=0;save();renderCommunity()}
+function delPost(id){if(!confirm('删除这条动态？'))return;DB.posts=DB.posts.filter(function(x){return x.id!==id});save();renderAll();toast('已删除')}
+function doCheckin(){
+  if(!DB.plan){toast('请先生成训练计划');return}
+  var todayCnt=DB.checkins.filter(function(c){return c.date===today()}).length;
+  if(todayCnt>0&&!confirm('今天已经打过卡了，再打一次？'))return;
+  DB.checkins.push({date:today(),ts:Date.now(),content:'完成今日训练'});save();renderAll();toast('打卡成功，继续加油');
+}
+function openExerciseForm(){
+  openSheet('<div class="sheet-title">自建动作</div>'+
+    '<div class="field"><span class="label">动作名称 *</span><input class="input" id="e_name" placeholder="如：绳索面拉"></div>'+
+    '<div class="field"><span class="label">部位 *</span><div class="chips">'+['胸','背','肩','腿','手臂','核心'].map(function(x,i){return '<span class="chip '+(i===0?'active':'')+'" data-name="ecat" data-value="'+x+'">'+x+'</span>'}).join('')+'</div></div>'+
+    '<div class="row2"><div class="field"><span class="label">器械</span><input class="input" id="e_eq" placeholder="哑铃"></div><div class="field"><span class="label">难度</span><div class="chips">'+['初级','中级','高级'].map(function(x,i){return '<span class="chip '+(i===0?'active':'')+'" data-name="elv" data-value="'+x+'">'+x+'</span>'}).join('')+'</div></div></div>'+
+    '<div class="field"><span class="label">动作说明</span><textarea class="textarea" id="e_desc" placeholder="动作怎么做、刺激哪块肌肉"></textarea></div>'+
+    '<div class="field"><span class="label">要点提示</span><input class="input" id="e_tip" placeholder="常见错误、注意事项"></div>'+
+    '<div class="btn-row"><button class="btn btn-dark" onclick="closeSheet()">取消</button><button class="btn btn-primary" onclick="saveExercise()">保存</button></div>');
+  bindChips();
+}
+function saveExercise(){
+  var n=val('e_name').trim();if(!n){toast('请填写动作名称');return}
+  DB.exercises.push({id:'e'+Date.now(),name:n,cat:checkedChip('ecat')||'胸',eq:val('e_eq').trim()||'无器械',lv:checkedChip('elv')||'初级',desc:val('e_desc').trim(),tip:val('e_tip').trim()});
+  save();closeSheet();renderAll();toast('动作已加入动作库');
+}
+function showExercise(arg){
+  var e;
+  if(typeof arg==='number'){
+    var all=SEED.filter(function(x){return currentCat==='全部'||x[1]===currentCat});e={name:all[arg][0],cat:all[arg][1],eq:all[arg][2],lv:all[arg][3],desc:all[arg][4],tip:all[arg][5]};
+  }else{e=DB.exercises.find(function(x){return x.id===arg})}
+  if(!e)return;
+  openSheet('<div class="sheet-title">'+esc(e.name)+'</div><div class="strip" style="margin:0 0 14px"><span class="tag">'+esc(e.cat)+'</span><span class="tag muted">'+esc(e.eq)+'</span><span class="tag muted">'+esc(e.lv)+'</span></div>'+
+    '<div class="field"><span class="label">动作说明</span><div style="font-size:13px;line-height:1.8">'+esc(e.desc||'暂无说明')+'</div></div>'+
+    (e.tip?'<div class="field"><span class="label">要点提示</span><div style="font-size:13px;line-height:1.8" class="accent">'+esc(e.tip)+'</div></div>':'')+
+    (e.id?'<button class="btn btn-danger" onclick="delExercise(\''+e.id+'\')">删除此动作</button>':'')+
+    '<div class="btn-row"><button class="btn btn-primary" onclick="closeSheet()">关闭</button></div>');
+}
+function delExercise(id){if(!confirm('删除这个自建动作？'))return;DB.exercises=DB.exercises.filter(function(x){return x.id!==id});save();closeSheet();renderAll();toast('已删除')}
+function setCat(c){currentCat=c;renderExercises()}
+function openAnalysisForm(){
+  openSheet('<div class="sheet-title">新增体态记录</div>'+
+    '<div class="field"><span class="label">部位</span><div class="chips">'+['正面','侧面','背面','手臂','背部'].map(function(x,i){return '<span class="chip '+(i===0?'active':'')+'" data-name="apart" data-value="'+x+'">'+x+'</span>'}).join('')+'</div></div>'+
+    '<div class="field"><span class="label">备注（体型变化、训练感受等）</span><textarea class="textarea" id="a_note" placeholder="如：腹部线条比上月清晰，体重稳定"></textarea></div>'+
+    '<div class="btn-row"><button class="btn btn-dark" onclick="closeSheet()">取消</button><button class="btn btn-primary" onclick="saveAnalysis()">保存</button></div>');
+  bindChips();
+}
+function saveAnalysis(){
+  DB.analyses.unshift({id:'a'+Date.now(),part:checkedChip('apart')||'正面',note:val('a_note').trim(),ts:Date.now()});
+  save();closeSheet();renderAll();toast('记录已保存');
+}
+function delAnalysis(id){if(!confirm('删除这条记录？'))return;DB.analyses=DB.analyses.filter(function(x){return x.id!==id});save();renderAll()}
+
+/* ============ 本地训练计划生成（规则引擎，无需网络） ============ */
+function genPlan(){
+  var p=DB.profile;
+  if(!p||!p.height||!p.weight){toast('请先录入身体数据');openProfileForm();return}
+  var days=Math.max(2,Math.min(6,Number(p.weeklyDays)||3));
+  var goal=p.goal||'增肌';
+  var sets=goal==='减脂'?'3':goal==='提升力量'?'4':'3';
+  var reps=goal==='减脂'?'12-15':goal==='提升力量'?'4-6':goal==='塑形'?'10-12':'8-10';
+  var rest=goal==='提升力量'?'120秒':'60秒';
+  var templates=[[
+    {day:'全身训练 A',focus:'胸 / 背 / 腿 基础动作',moves:[['杠铃深蹲',sets,reps,rest,'膝盖对齐脚尖'],['杠铃卧推',sets,reps,rest,'肩胛收紧'],['坐姿绳索划船',sets,reps,rest,'肩胛后缩']]},
+    {day:'全身训练 B',focus:'肩 / 手臂 / 核心',moves:[['哑铃推举',sets,reps,rest,'核心收紧'],['杠铃弯举',sets,reps,rest,'大臂固定'],['绳索下压',sets,reps,rest,'肘部夹紧'],['平板支撑','3组','30-60秒','45秒','避免塌腰']]},
+    {day:'全身训练 C',focus:'下肢 / 背部',moves:[['传统硬拉',sets,reps,rest,'背部挺直'],['高位下拉',sets,reps,rest,'肩胛下沉'],['腿举',sets,reps,rest,'不锁死膝盖']]}
+  ],[
+    {day:'推 · 胸肩三头',focus:'推类肌群',moves:[['杠铃卧推',sets,reps,rest,'肩胛收紧'],['哑铃推举',sets,reps,rest,'避免后仰'],['侧平举','3组','12-15',rest,'小重量'],['绳索下压',sets,reps,rest,'肘部夹紧']]},
+    {day:'拉 · 背二头',focus:'拉类肌群',moves:[['引体向上',sets,'尽力',rest,'背部发力'],['杠铃划船',sets,reps,rest,'肘部贴身'],['面拉','3组','12-15',rest,'拉向眉心'],['杠铃弯举',sets,reps,rest,'大臂固定']]},
+    {day:'腿 · 下肢核心',focus:'腿部与核心',moves:[['杠铃深蹲',sets,reps,rest,'膝盖对齐脚尖'],['保加利亚分腿蹲',sets,reps,rest,'前脚掌发力'],['腿弯举','3组','12-15',rest,'顶峰收缩'],['悬垂举腿','3组','尽力',rest,'避免摆动']]}
+  ],[
+    {day:'上肢 A',focus:'胸背',moves:[['杠铃卧推',sets,reps,rest,''],['坐姿绳索划船',sets,reps,rest,'肩胛后缩'],['上斜哑铃卧推',sets,reps,rest,'控制下放']]},
+    {day:'下肢 A',focus:'腿臀',moves:[['杠铃深蹲',sets,reps,rest,''],['传统硬拉',sets,reps,rest,'背部挺直'],['提踵','3组','15-20',rest,'充分下放']]},
+    {day:'上肢 B',focus:'肩臂',moves:[['哑铃推举',sets,reps,rest,''],['侧平举','3组','12-15',rest,''],['杠铃弯举',sets,reps,rest,''],['绳索下压',sets,reps,rest,'']]},
+    {day:'下肢 B',focus:'腿核心',moves:[['腿举',sets,reps,rest,''],['保加利亚分腿蹲',sets,reps,rest,''],['平板支撑','3组','45秒',rest,'']]},
+    {day:'全身整合',focus:'综合',moves:[['硬拉',sets,'5',rest,''],['卧推',sets,reps,rest,''],['高位下拉',sets,reps,rest,'']]},
+    {day:'专项强化',focus:'弱项补强',moves:[['面拉','3组','15',rest,''],['卷腹','3组','15',rest,''],['锤式弯举',sets,reps,rest,'']]}
+  ]];
+  var tpl=days<=3?templates[0]:days<=4?templates[1]:templates[2];
+  var picked=tpl.slice(0,days).map(function(d,i){
+    return {day:days<=3?d.day:'第 '+(i+1)+' 天 · '+d.day,focus:d.focus,
+      moves:d.moves.map(function(m){return {name:m[0],sets:m[1],reps:m[2],rest:m[3],tip:m[4]||''}})};
+  });
+  var note=p.injury==='有'?('你有伤病史（'+p.injuryDetail+'）：计划中的动作请结合自身情况调整，疼痛立即停止并咨询医生。'):'训练前充分热身，动作标准优先于重量，循序渐进增加负荷。';
+  DB.plan={title:goal+' · '+days+'天训练计划',goal:goal,overview:'根据你录入的数据与'+days+'天/周、'+(p.minutes||45)+'分钟/次、'+p.intensity+'强度生成本地计划。'+note,
+    days:picked,notes:[note]};
+  save();renderAll();go('plan');toast('计划已生成');
+}
+
+/* ============ 数据备份 ============ */
+function exportData(){
+  var blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='铁馆备份_'+today()+'.json';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast('备份已下载');
+}
+function importData(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){try{var o=JSON.parse(r.result);Object.keys(DB).forEach(function(k){if(o[k]!==undefined)DB[k]=o[k]});save();renderAll();toast('数据已导入')}catch(err){toast('文件格式不正确')}};
+  r.readAsText(f);e.target.value='';
+}
+function clearAll(){
+  if(!confirm('确定清空所有本地数据？此操作不可恢复，建议先导出备份。'))return;
+  if(!confirm('再次确认：真的要清空吗？'))return;
+  DB={profile:null,plan:null,posts:[],checkins:[],exercises:[],analyses:[]};save();renderAll();toast('已清空');
+}
+
+/* ============ 启动 ============ */
+load();renderAll();
+</script>
+</body>
+</html>

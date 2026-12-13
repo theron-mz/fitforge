@@ -1,0 +1,78 @@
+<view class="page">
+  <!-- 发布模式 -->
+  <block wx:if="{{mode === 'create' || mode === 'checkin'}}">
+    <view class="pd-hero">
+      <view class="pd-title" wx:if="{{mode === 'checkin'}}">训练<text class="acid">打卡</text></view>
+      <view class="pd-title" wx:else>发布<text class="acid">动态</text></view>
+      <view class="pd-desc">{{mode === 'checkin' ? '记录今天的训练，激励自己' : '分享你的训练成果与心得'}}</view>
+    </view>
+    <view class="section">
+      <view class="form-card">
+        <view class="field" wx:if="{{mode === 'create'}}">
+          <view class="field-label">类型</view>
+          <view class="chips">
+            <view class="chip {{form.post_type === item ? 'chip-active' : ''}}" wx:for="{{types}}" wx:key="*this" data-k="post_type" data-v="{{item}}" bindtap="onChip">{{item}}</view>
+          </view>
+        </view>
+        <view class="field">
+          <view class="field-label">{{mode === 'checkin' ? '今日训练记录' : '内容 *'}}</view>
+          <textarea class="textarea" placeholder="{{mode === 'checkin' ? '今天练了什么？感受如何？' : '分享你的进步、心得或问题…'}}" value="{{form.content}}" data-k="content" bindinput="onInput" />
+        </view>
+        <view class="field" wx:if="{{mode === 'create'}}">
+          <view class="field-label">标签（用空格分隔，如：增肌 背部）</view>
+          <input class="input" placeholder="增肌 减脂 打卡 背部" value="{{form.tags}}" data-k="tags" bindinput="onInput" />
+        </view>
+        <view class="field">
+          <view class="field-label">配图</view>
+          <view class="photo-box" bindtap="choosePhoto" wx:if="{{!photoPath}}">
+            <view class="photo-plus">+</view>
+            <view class="photo-label">点击上传图片</view>
+          </view>
+          <view class="photo-preview" wx:else>
+            <image src="{{photoPath}}" mode="aspectFit" />
+            <view class="photo-change" bindtap="choosePhoto">重新选择</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="section">
+      <view class="btn btn-primary" bindtap="publish">{{mode === 'checkin' ? '确认打卡' : '发布动态'}}</view>
+    </view>
+  </block>
+
+  <!-- 详情模式 -->
+  <block wx:else>
+    <view class="state" wx:if="{{loading}}"><view>载入中…</view></view>
+    <view class="state" wx:elif="{{!post}}">
+      <view class="state-title">动态不存在</view>
+    </view>
+    <block wx:else>
+      <view class="post-detail">
+        <view class="post-head">
+          <view class="avatar">{{post.avatarChar}}</view>
+          <view class="post-author">
+            <view class="post-name">{{post.owner_name || '匿名训练者'}}</view>
+            <view class="post-time">{{post.timeText}}</view>
+          </view>
+          <view class="post-type">{{post.post_type || '分享'}}</view>
+        </view>
+        <view class="post-content">{{post.content}}</view>
+        <image class="post-image" wx:if="{{post.image_url}}" src="{{post.image_url}}" mode="widthFix" />
+        <view class="post-tags" wx:if="{{post.tagList.length}}">
+          <text class="tag tag-muted" wx:for="{{post.tagList}}" wx:for-item="tag" wx:key="*this">#{{tag}}</text>
+        </view>
+        <view class="post-actions">
+          <view class="post-action" bindtap="toggleLike">
+            <text class="{{post.liked ? 'acid' : ''}}">{{post.liked ? '♥' : '♡'}}</text>
+            <text>{{post.like_count || 0}}</text>
+          </view>
+          <view class="post-action">评论 {{post.comment_count || 0}}</view>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">评论区</view>
+        <view class="state"><view>评论功能即将开放</view></view>
+      </view>
+    </block>
+  </block>
+</view>

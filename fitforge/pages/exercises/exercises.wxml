@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="ex-hero">
+    <view class="ex-title">动作库 <text class="acid">LIBRARY</text></view>
+    <view class="ex-sub">标准动作 · 分类检索 · 高手分享</view>
+  </view>
+
+  <view class="cats">
+    <view
+      class="cat {{category === item ? 'cat-active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="*this"
+      data-cat="{{item}}"
+      bindtap="switchCategory"
+    >{{item}}</view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">{{category}}部动作</view>
+      <view class="section-more" bindtap="goAdd">+ 分享动作</view>
+    </view>
+
+    <view class="state" wx:if="{{loading}}"><view>正在载入动作库…</view></view>
+    <view class="state" wx:elif="{{!exercises.length}}">
+      <view class="state-title">暂无动作</view>
+      <view>分享一个你觉得好用的动作吧</view>
+    </view>
+
+    <view class="ex-item" wx:for="{{exercises}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="ex-index">{{index + 1 < 10 ? '0' : ''}}{{index + 1}}</view>
+      <view class="ex-main">
+        <view class="ex-name">{{item.name}}</view>
+        <view class="ex-meta">{{item.category}} · {{item.equipment || '无器械'}} · {{item.difficulty || '不限'}}</view>
+      </view>
+      <view class="ex-arrow">›</view>
+    </view>
+  </view>
+</view>

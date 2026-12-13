@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="profile-hero">
+    <view class="ph-user">
+      <view class="ph-avatar">{{userChar}}</view>
+      <view>
+        <view class="ph-name">{{userName || '未登录'}}</view>
+        <view class="ph-sub">{{user ? '训练者 · ID ' + userId : '登录后开启训练档案'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{authState === 'signed-out'}}">
+    <login-panel bind:signedin="onSignedIn" />
+  </view>
+
+  <block wx:else>
+    <view class="section">
+      <view class="section-title">我的数据</view>
+      <view class="stat-grid">
+        <view class="stat"><view class="stat-num">{{statProfile}}</view><view class="stat-label">身体档案</view></view>
+        <view class="stat"><view class="stat-num">{{statPlans}}</view><view class="stat-label">训练计划</view></view>
+        <view class="stat"><view class="stat-num">{{statAnalyses}}</view><view class="stat-label">体态分析</view></view>
+        <view class="stat"><view class="stat-num">{{statCheckins}}</view><view class="stat-label">打卡次数</view></view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">功能</view>
+      <view class="menu">
+        <view class="menu-item" bindtap="goEditProfile"><text>身体数据与训练诉求</text><text class="menu-arrow">›</text></view>
+        <view class="menu-item" bindtap="goAnalysis"><text>体态与效果分析</text><text class="menu-arrow">›</text></view>
+        <view class="menu-item" bindtap="goPlanGenerate"><text>生成训练计划</text><text class="menu-arrow">›</text></view>
+        <view class="menu-item" bindtap="goPlans"><text>我的计划</text><text class="menu-arrow">›</text></view>
+        <view class="menu-item" bindtap="goMessages"><text>消息中心</text><text class="menu-arrow">›</text></view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="btn btn-dark" bindtap="doLogout">退出登录</view>
+    </view>
+  </block>
+
+  <view class="footer-note">FITFORGE · v1.0</view>
+</view>

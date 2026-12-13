@@ -1,0 +1,66 @@
+<view class="page">
+  <view class="community-hero">
+    <view class="ch-title">FITNESS <text class="acid">COMMUNITY</text></view>
+    <view class="ch-sub">铁馆社区 · 一起练，一起变强</view>
+  </view>
+
+  <!-- 打卡任务 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">打卡任务</view>
+      <view class="section-more" bindtap="goCheckin">全部 →</view>
+    </view>
+    <view class="task-card">
+      <view class="task-top">
+        <view class="task-badge">DAILY</view>
+        <view class="task-name">今日训练打卡</view>
+        <view class="task-count">{{todayCount}} 人已打卡</view>
+      </view>
+      <view class="task-desc">完成训练后打卡，记录你的每一次坚持。</view>
+      <view class="btn btn-primary task-btn" bindtap="doQuickCheckin">立即打卡</view>
+    </view>
+  </view>
+
+  <!-- 动态流 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">动态广场</view>
+      <view class="section-more" bindtap="goPublish">+ 发布</view>
+    </view>
+
+    <view class="state" wx:if="{{loading}}">
+      <view>正在载入社区动态…</view>
+    </view>
+    <view class="state" wx:elif="{{!posts.length}}">
+      <view class="state-title">还没有动态</view>
+      <view>成为第一个分享训练成果的人</view>
+    </view>
+
+    <view class="post" wx:for="{{posts}}" wx:key="id">
+      <view class="post-head">
+        <view class="avatar">{{item.avatarChar}}</view>
+        <view class="post-author">
+          <view class="post-name">{{item.owner_name || '匿名训练者'}}</view>
+          <view class="post-time">{{item.timeText}}</view>
+        </view>
+        <view class="post-type">{{item.post_type || '分享'}}</view>
+      </view>
+      <view class="post-content">{{item.content}}</view>
+      <image class="post-image" wx:if="{{item.image_url}}" src="{{item.image_url}}" mode="widthFix" />
+      <view class="post-tags" wx:if="{{item.tags}}">
+        <text class="tag tag-muted" wx:for="{{item.tagList}}" wx:for-item="tag" wx:key="*this">#{{tag}}</text>
+      </view>
+      <view class="post-actions">
+        <view class="post-action" bindtap="toggleLike" data-id="{{item.id}}" data-index="{{index}}">
+          <text class="{{item.liked ? 'acid' : ''}}">{{item.liked ? '♥' : '♡'}}</text>
+          <text>{{item.like_count || 0}}</text>
+        </view>
+        <view class="post-action" bindtap="goDetail" data-id="{{item.id}}">评论 {{item.comment_count || 0}}</view>
+        <view class="post-action" bindtap="sharePost" data-index="{{index}}">分享</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悬浮发布按钮 -->
+  <view class="fab" bindtap="goPublish">+</view>
+</view>

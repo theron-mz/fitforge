@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="KUSYqCMiKic6K0H2Dzdxzw">
+<head data-page-node-id="sFjnQqBh6DwFoPz5HsbZbE">
+<meta charset="UTF-8" data-page-node-id="LuOh9f3REXNtI1VTZx3Lcw">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" data-page-node-id="2ldpHGDKkiMFnTi0gJyNPr">
+<title>铁馆 FITFORGE · 小程序预览</title>
+<style>
+:root{
+  --bg:#0b0c0e;--panel:#141619;--panel2:#1c1f24;--line:#2b2f36;--line-soft:#20242a;
+  --acid:#d6ff3f;--acid-dim:rgba(214,255,63,.12);--text:#f2f4f5;--muted:#8b929c;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#050608;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.phone{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:120px;box-shadow:0 0 60px rgba(0,0,0,.6)}
+.navbar{position:sticky;top:0;z-index:20;height:52px;display:flex;align-items:center;justify-content:center;background:#0b0c0e;border-bottom:1px solid var(--line);font-size:16px;font-weight:800;letter-spacing:1px}
+.navbar .logo{color:var(--acid)}
+.hero{padding:26px 20px 22px;background:linear-gradient(135deg,#16191d,#0b0c0e);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-30px;top:-30px;width:150px;height:150px;border:16px solid rgba(214,255,63,.06);transform:rotate(45deg)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:24px;height:24px;background:var(--acid);clip-path:polygon(0 0,100% 0,100% 62%,62% 100%,0 100%)}
+.brand-name{font-size:17px;font-weight:900;letter-spacing:3px}
+.brand-sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:2px}
+.hero-title{margin-top:20px;font-size:30px;font-weight:900;line-height:1.15}
+.hero-title .accent{color:var(--acid)}
+.hero-desc{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.6}
+.section{padding:20px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-title{font-size:17px;font-weight:800;letter-spacing:1px}
+.sec-title::before{content:'';display:inline-block;width:5px;height:17px;margin-right:9px;vertical-align:-2px;background:var(--acid)}
+.sec-more{font-size:12px;color:var(--muted)}
+.metrics{display:flex;gap:10px}
+.metric{flex:1;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--line);padding:16px 8px;text-align:center}
+.metric.acid{border-top-color:var(--acid)}
+.metric-num{font-size:28px;font-weight:900;line-height:1;letter-spacing:-1px}
+.metric.acid .metric-num{color:var(--acid)}
+.metric-unit{margin-top:8px;font-size:11px;color:var(--muted)}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{display:inline-flex;padding:4px 10px;font-size:11px;color:var(--acid);background:var(--acid-dim);border:1px solid rgba(214,255,63,.3)}
+.tag.muted{color:var(--muted);background:var(--panel2);border-color:var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px}
+.plan-card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acid);padding:16px}
+.plan-top{display:flex;align-items:center;gap:9px}
+.badge{font-size:10px;font-weight:800;color:#0b0c0e;background:var(--acid);padding:3px 7px}
+.plan-title{font-size:17px;font-weight:800;flex:1}
+.plan-meta{margin-top:10px;font-size:12px;color:var(--muted)}
+.plan-overview{margin-top:10px;font-size:12px;color:#c8cdd3;line-height:1.6}
+.plan-action{margin-top:14px;font-size:13px;color:var(--acid);font-weight:700}
+.empty-plan{text-align:center;padding:28px 16px;border:1px dashed var(--line)}
+.empty-plus{width:48px;height:48px;line-height:44px;margin:0 auto 12px;border:2px dashed var(--acid);color:var(--acid);font-size:28px}
+.empty-title{font-size:16px;font-weight:700}
+.entry-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.entry{width:calc(50% - 5px);background:var(--panel);border:1px solid var(--line);padding:16px}
+.entry-icon{font-size:26px;color:var(--acid);line-height:1}
+.entry-name{margin-top:10px;font-size:15px;font-weight:800}
+.entry-desc{margin-top:4px;font-size:11px;color:var(--muted)}
+.ch-title{font-size:22px;font-weight:900;letter-spacing:1px}
+.ch-title .acid,.accent{color:var(--acid)}
+.ch-sub{margin-top:6px;font-size:12px;color:var(--muted)}
+.task-card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acid);padding:16px}
+.task-top{display:flex;align-items:center;gap:9px}
+.task-name{font-size:16px;font-weight:800;flex:1}
+.task-count{font-size:11px;color:var(--acid)}
+.task-desc{margin-top:10px;font-size:12px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;height:44px;border-radius:3px;font-size:15px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.btn-primary{background:var(--acid);color:#0b0c0e}
+.btn-ghost{background:transparent;color:var(--acid);border:1px solid var(--acid)}
+.task-btn{margin-top:14px}
+.post{background:var(--panel);border:1px solid var(--line);padding:16px;margin-bottom:12px}
+.post-head{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--acid-dim);border:1px solid var(--acid);color:var(--acid);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.post-author{flex:1}
+.post-name{font-size:14px;font-weight:700}
+.post-time{font-size:11px;color:var(--muted);margin-top:2px}
+.post-type{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:3px 8px}
+.post-content{margin-top:12px;font-size:14px;line-height:1.7;color:#dfe3e7;white-space:pre-wrap}
+.post-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.post-actions{display:flex;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);gap:30px;font-size:12px;color:var(--muted)}
+.fab{position:fixed;right:20px;bottom:88px;width:52px;height:52px;border-radius:50%;background:var(--acid);color:#0b0c0e;font-size:30px;font-weight:300;line-height:50px;text-align:center;box-shadow:0 6px 20px rgba(214,255,63,.25);z-index:15;cursor:pointer}
+.cats{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px 0}
+.cat{padding:8px 14px;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);cursor:pointer}
+.cat.active{color:#0b0c0e;background:var(--acid);border-color:var(--acid);font-weight:800}
+.ex-item{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);padding:14px 16px;margin-bottom:9px}
+.ex-index{font-size:16px;font-weight:900;color:var(--acid);font-family:monospace}
+.ex-main{flex:1}
+.ex-name{font-size:15px;font-weight:700}
+.ex-meta{margin-top:4px;font-size:11px;color:var(--muted)}
+.ex-arrow{font-size:22px;color:var(--muted)}
+.ph-user{display:flex;align-items:center;gap:16px}
+.ph-avatar{width:64px;height:64px;border-radius:50%;background:var(--acid);color:#0b0c0e;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.ph-name{font-size:20px;font-weight:800}
+.ph-sub{margin-top:4px;font-size:11px;color:var(--muted)}
+.stat-grid{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.stat{width:calc(50% - 5px);background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--acid);padding:16px}
+.stat:nth-child(3),.stat:nth-child(4){border-top-color:var(--line)}
+.stat-num{font-size:28px;font-weight:900;line-height:1}
+.stat-label{margin-top:8px;font-size:11px;color:var(--muted)}
+.menu{margin-top:12px;border:1px solid var(--line);background:var(--panel)}
+.menu-item{display:flex;align-items:center;justify-content:space-between;padding:16px;font-size:14px;border-bottom:1px solid var(--line-soft)}
+.menu-item:last-child{border-bottom:none}
+.menu-arrow{color:var(--acid);font-size:20px}
+.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;height:64px;display:flex;background:#101215;border-top:1px solid var(--line);z-index:30}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#7a7f88;font-size:11px;cursor:pointer}
+.tab.active{color:var(--acid)}
+.tab-icon{font-size:19px;line-height:1}
+.page{display:none}
+.page.active{display:block}
+.notice{margin:16px 20px 0;padding:12px 14px;background:rgba(214,255,63,.08);border:1px solid rgba(214,255,63,.3);font-size:11px;color:#c8cdd3;line-height:1.6}
+.notice b{color:var(--acid)}
+</style>
+</head>
+<body data-page-node-id="XgRHbQgf2vCwBZfxHj5yK7">
+<div class="phone" data-page-node-id="ezkchBlmDD3GL5T5uhWdBs">
+  <div class="navbar" data-page-node-id="6kRl7Mc8ltCpiM7SBFpFW0"><span data-page-node-id="ow8oHue6zg4EOv9fFOGtAw">铁馆 <span class="logo" data-page-node-id="AGAGo5Mv22pSCNk8BALfnh">FITFORGE</span></span></div>
+
+  <div class="notice" data-page-node-id="KTeUGHOxXlEgEBYrrZtTHe">这是<b data-page-node-id="TRGM21TGveXcgDaWBhnI0P">网页预览版</b>，用于查看界面效果。真正的微信小程序需在微信内打开。</div>
+
+  <!-- 今日 -->
+  <div class="page active" id="page-today" data-page-node-id="8l8jZWrm9zDIN0GYgj41pG">
+    <div class="hero" data-page-node-id="ERFVpc2FxGbyZhkbB6Q1IV">
+      <div class="brand" data-page-node-id="wPWNdvLf4kCAMvwGQzZJlH"><div class="brand-mark" data-page-node-id="26i0Uc0pXhqMEMKlAdWNdW"></div><div data-page-node-id="t7oLSICvUtCt1FZsl4pLO5"><div class="brand-name" data-page-node-id="sUd5Vj4b25hhbWPMFq0yp7">FITFORGE</div><div class="brand-sub" data-page-node-id="67ex6nasK1Tw5BX6G47YeI">TRAIN · TRACK · TRANSFORM</div></div></div>
+      <div class="hero-title" data-page-node-id="UZKN0iJq94mORT6YnlPzXC">今天，<span class="accent" data-page-node-id="iLheZSKegUXnt82JMkCOSM">练起来</span></div>
+      <div class="hero-desc" data-page-node-id="EfnyVtP1UdcdBm6MEUTXPh">晚上好，训练者。今天也是变强的一天。</div>
+    </div>
+    <div class="section" data-page-node-id="osjrvNG2LvQahjed9jEnXK">
+      <div class="sec-head" data-page-node-id="lfxX3BpZYMDkrZQeaBQ86A"><div class="sec-title" data-page-node-id="HkhTvF8FpPV9uRaZdwFR2h">身体数据</div><div class="sec-more" data-page-node-id="4b5xrUAoSaqvOr0yu0KUXP">编辑 ›</div></div>
+      <div class="metrics" data-page-node-id="jJyMPUuJuq3ueRlJv2Veug">
+        <div class="metric" data-page-node-id="hZRFKFCkTZhVvgan6cRGV4"><div class="metric-num" data-page-node-id="T2s2pi7MQIZuCPFOeOo9RR">70</div><div class="metric-unit" data-page-node-id="BeCrnKaHkC5qjZ06ylnaSf">kg 体重</div></div>
+        <div class="metric" data-page-node-id="Ph7tZSfJMgatWuSQJ9wxii"><div class="metric-num" data-page-node-id="U6AmrGUYrr6LHH5hN6yW2E">175</div><div class="metric-unit" data-page-node-id="7IDkOgCxuqxorTh3E7lRkm">cm 身高</div></div>
+        <div class="metric acid" data-page-node-id="bwACkf4fRtS5BtCooTftF2"><div class="metric-num" data-page-node-id="7IScHFqz8vIX73UfAGQjUn">22.9</div><div class="metric-unit" data-page-node-id="TefknyrgLPTbvlvP5LPaib">BMI 指数</div></div>
+      </div>
+      <div class="strip" data-page-node-id="KX6CXQZrL9hoUfM1G07EBO"><span class="tag" data-page-node-id="D3ZTCesu1M31NHurv3aCD3">目标 增肌</span><span class="tag muted" data-page-node-id="liCNZbf0D1L3rWlrCrNyyT">每周 3 练</span><span class="tag muted" data-page-node-id="8Egaa1SOdjWCE6hLm8s3CS">中等强度</span></div>
+    </div>
+    <div class="section" data-page-node-id="JHv4Jscxcu34FdIWErWYAx">
+      <div class="sec-head" data-page-node-id="l6x5xM8rFPtlKs4p0ZpS0x"><div class="sec-title" data-page-node-id="S5NbfvJXJHEyyZzxOCHCGG">今日计划</div><div class="sec-more" data-page-node-id="UCDTgZVnXtAY0ABf28Onbu">全部 ›</div></div>
+      <div class="plan-card" data-page-node-id="ul1vjo22JykDXtM2aIyHco">
+        <div class="plan-top" data-page-node-id="qCO6tamzDdOY1SpJXbvCK4"><span class="badge" data-page-node-id="Noh7D0IiQ84em10vYeRBoB">PLAN</span><span class="plan-title" data-page-node-id="46tgiSlcaPoDFSTzAVCyH5">增肌 · 3天训练计划</span></div>
+        <div class="plan-meta" data-page-node-id="FumzTMYFLppHtlWzBLXUB1">增肌 · 3 天/周 · 4 周</div>
+        <div class="plan-overview" data-page-node-id="GFfH5qtTziigRwBU1fBBr6">力量与围度并重，推拉腿三分化安排，逐步提升训练容量。</div>
+        <div class="plan-action" data-page-node-id="H05DJ4ffnEVHXGKHE6T8jl">查看今日训练 →</div>
+      </div>
+    </div>
+    <div class="section" data-page-node-id="GSA21q0Wh3f0kwvfx4j4D4">
+      <div class="sec-head" data-page-node-id="shgcIwyqtj9sHXvue7ERLA"><div class="sec-title" data-page-node-id="gMlDYBuclCY8QW2TS6ygnL">快速入口</div></div>
+      <div class="entry-grid" data-page-node-id="5LpiaQ0KzT7fr1ZdHHCBz0">
+        <div class="entry" data-page-node-id="n4StAGQYxJgSXB9uo6lYFP"><div class="entry-icon" data-page-node-id="rkJ6HTWXlpfn1RCt6WVDKq">◈</div><div class="entry-name" data-page-node-id="dFrGInlZOkTIET25MbGR7J">体态分析</div><div class="entry-desc" data-page-node-id="BjXINlETGa49X6fcvzDCXk">照片 + 数据评估</div></div>
+        <div class="entry" data-page-node-id="aRgtMS03EFTYYzLnAp16D5"><div class="entry-icon" data-page-node-id="E2dvSMe7nDCnQIJM3EjzFE">◉</div><div class="entry-name" data-page-node-id="jdC0pN76oBXHRZtAsMC4aI">训练社区</div><div class="entry-desc" data-page-node-id="20Hq99IRBoMFz78uN3VCF2">分享与打卡</div></div>
+        <div class="entry" data-page-node-id="X7gVuBgecZN4QPKxC44pNo"><div class="entry-icon" data-page-node-id="rm4OemtrOoTLZ3UNEV7BYC">▤</div><div class="entry-name" data-page-node-id="YA9eQl3JU3CNAmBBPjG6r0">动作库</div><div class="entry-desc" data-page-node-id="zPi84JyLK36F0A0CgE8jwf">标准动作查询</div></div>
+        <div class="entry" data-page-node-id="TvQAnjn4QB3OL8ZF8SpxUH"><div class="entry-icon" data-page-node-id="nW5na3iEKomLqXb3vKvJJZ">✦</div><div class="entry-name" data-page-node-id="UqNoPfTu638CcZRC2kTsod">消息</div><div class="entry-desc" data-page-node-id="f5gVHlFj5OpJWgD5GIhLAI">系统与互动</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 社区 -->
+  <div class="page" id="page-community" data-page-node-id="CdwPkAD3lukPbhePkMCAH8">
+    <div class="hero" data-page-node-id="5FgRO9DF8i1jusfDdXJPXP">
+      <div class="ch-title" data-page-node-id="gCU1sr0wUYppl57LGMVk1P">FITNESS <span class="accent" data-page-node-id="u538ZtWH01cJZKKPtJFA8W">COMMUNITY</span></div>
+      <div class="ch-sub" data-page-node-id="2kc7J9m2pk821deRZ4yEwg">铁馆社区 · 一起练，一起变强</div>
+    </div>
+    <div class="section" data-page-node-id="BtgDQCwUDwMYzAAa93sCYk">
+      <div class="sec-head" data-page-node-id="DEp2JEv6n7akSMhWurfCW4"><div class="sec-title" data-page-node-id="zCrsaVEwmKuVRlfIcK9Vqf">打卡任务</div><div class="sec-more" data-page-node-id="6ppOE6SdGzClwxqs4v1dwY">全部 →</div></div>
+      <div class="task-card" data-page-node-id="rdy9pz7Bo5kf0Z4KY2SJ1c">
+        <div class="task-top" data-page-node-id="IWh36R94BMIxpWr4L0mJHQ"><span class="badge" data-page-node-id="9pDRcEMxVlr3zMEj3fvR6p">DAILY</span><span class="task-name" data-page-node-id="qzdkhGw156rfzJaLWsphcD">今日训练打卡</span><span class="task-count" data-page-node-id="IOyDdXcvgPeloentXhbP6p">12 人已打卡</span></div>
+        <div class="task-desc" data-page-node-id="rYTYJUpCGCyMlEBZXGPhKV">完成训练后打卡，记录你的每一次坚持。</div>
+        <div class="btn btn-primary task-btn" data-page-node-id="m1Qi9CsoJD1VrT80xioElr">立即打卡</div>
+      </div>
+    </div>
+    <div class="section" data-page-node-id="d0cMKNqEoJfIHs3GYVd99Y">
+      <div class="sec-head" data-page-node-id="qqnc6StAWhg19A3uXhIILf"><div class="sec-title" data-page-node-id="f8bNA2TdBZHyTB9SAfdFnP">动态广场</div><div class="sec-more" data-page-node-id="AtvhIxOUW545hFo9T4RrK3">+ 发布</div></div>
+      <div class="post" data-page-node-id="kQGGUa2yhBIG2FoiHlMzEN">
+        <div class="post-head" data-page-node-id="Fk0YZjBzMMzG38smTkHxj7"><div class="avatar" data-page-node-id="SfwisqWPewXx78GoFUHgXz">健</div><div class="post-author" data-page-node-id="iUiAIX7b7UCC5lA7LXcD8E"><div class="post-name" data-page-node-id="9RKOBlwIjUvb1kicsbXM7f">健身小白</div><div class="post-time" data-page-node-id="3GzFcnUQnoCL596oXfHDVm">2 小时前</div></div><span class="post-type" data-page-node-id="BGWYIJ5dk82A1vCptiyx1H">打卡</span></div>
+        <div class="post-content" data-page-node-id="cfTORDOJEVZBiThjFkwNSA">第 30 天打卡！今天练背，引体向上终于做到 8 个了，坚持真的有用 💪</div>
+        <div class="post-tags" data-page-node-id="Z0qDa3aoJf6pBsAePbgRy5"><span class="tag muted" data-page-node-id="I7C9b8aK21VT4tvPOM4KUZ">#打卡</span><span class="tag muted" data-page-node-id="0GDIP1BbFOQNe6vuCCfuT2">#背部</span></div>
+        <div class="post-actions" data-page-node-id="3a6lMzF4Z3W6GkxZV1y3zk"><span data-page-node-id="ZDaEBnHphgX5Bf3UesKW3D">♡ 24</span><span data-page-node-id="0sRrA033xskNtFT00kDKEz">评论 5</span><span data-page-node-id="QU972dIYSHIDHleJcKDZPJ">分享</span></div>
+      </div>
+      <div class="post" data-page-node-id="DFJkTmGDTrAZtFOSxb2BWl">
+        <div class="post-head" data-page-node-id="xkUuGlXxJiKyJbvLwl8Iv8"><div class="avatar" data-page-node-id="I3DgphyWvqqsaOK4B5AJBF">铁</div><div class="post-author" data-page-node-id="mU43biCPc2lizJNEHUNhxA"><div class="post-name" data-page-node-id="RAQVn3TXiJoBASYxqGvG2z">IronAddict</div><div class="post-time" data-page-node-id="nvKzks41UmwMCcyyCFVX1q">昨天</div></div><span class="post-type" data-page-node-id="6m2bChEZdlEClbYaceCTYo">分享</span></div>
+        <div class="post-content" data-page-node-id="pZvmyk3x2RXsLCQwupcBYn">分享一个我一直用的动作：绳索面拉，练后束真的绝，肩也更稳了。建议大家试试！</div>
+        <div class="post-tags" data-page-node-id="7C2YfW4vAF2CLtNkQB9mEK"><span class="tag muted" data-page-node-id="gUCEeX5SX4IDuyz9OxtQ3q">#动作分享</span><span class="tag muted" data-page-node-id="EO9lNrzTicz79LH6f1NA73">#肩部</span></div>
+        <div class="post-actions" data-page-node-id="A3pcTCw8UR0Z7b92pv1ZaH"><span data-page-node-id="JKNeUXfi2EyR6w432MOCEy">♥ 38</span><span data-page-node-id="wZ401UV1zSSG3BeZ7TEfIU">评论 12</span><span data-page-node-id="1JaepV4PP5BQ6wJEYVLtHB">分享</span></div>
+      </div>
+    </div>
+    <div class="fab" data-page-node-id="otf5efPHLoKicxKTswIH0Y">+</div>
+  </div>
+
+  <!-- 动作库 -->
+  <div class="page" id="page-exercises" data-page-node-id="pxgwjKVOzFU4XxyefirSC3">
+    <div class="hero" data-page-node-id="XpbcCCYKhCLzzAAHogcszO">
+      <div class="ch-title" data-page-node-id="3IM0r7uAPLagLJb1sPknwQ">动作库 <span class="accent" data-page-node-id="FAi1l3gTm5CLU5Kh4rELMM">LIBRARY</span></div>
+      <div class="ch-sub" data-page-node-id="XfbcHtAfvuuShPevN5ZETg">标准动作 · 分类检索 · 高手分享</div>
+    </div>
+    <div class="cats" id="cats" data-page-node-id="GVGs2tSuOWRjYywEVoUpy1"></div>
+    <div class="section" data-page-node-id="dmMdJkLhNBqqWaS8PRG6MP">
+      <div class="sec-head" data-page-node-id="KQk3pXvd35u5h9ICfxvPXE"><div class="sec-title" id="ex-title" data-page-node-id="ng3qHeXigedHFgeMY6feCQ">全部动作</div><div class="sec-more" data-page-node-id="NCx0QO8rZD5ILAO844Zo6W">+ 分享动作</div></div>
+      <div id="ex-list" data-page-node-id="7KbUVejDKQ3NviJ1WbVU9V"></div>
+    </div>
+  </div>
+
+  <!-- 我的 -->
+  <div class="page" id="page-profile" data-page-node-id="6DYKN2KAuw43dI6TaPSVkT">
+    <div class="hero" data-page-node-id="Z0vqQ9IbpgJdhkjJg0APhF">
+      <div class="ph-user" data-page-node-id="NtvHwuJTXiXDUroVY1xECr"><div class="ph-avatar" data-page-node-id="BLjvZXRgRcu3FQj8eh79dk">训</div><div data-page-node-id="cvnzEtVHiii4KIwz6gYrcG"><div class="ph-name" data-page-node-id="1y06IMDc2twTamAOBe0EAb">训练者</div><div class="ph-sub" data-page-node-id="j9C6D8D6q7mYZaISUsJH81">训练者 · ID 8F3A21</div></div></div>
+    </div>
+    <div class="section" data-page-node-id="dixtFOclGuUi8yQhL8xaLP">
+      <div class="sec-title" data-page-node-id="YLOYC8906CzdVrsGarF2he">我的数据</div>
+      <div class="stat-grid" data-page-node-id="nYkjmSqJssLyaWBx2rOVN9">
+        <div class="stat" data-page-node-id="bn8p2TX37iwBW5NBEYsGkh"><div class="stat-num" data-page-node-id="jkCJG7BvoYGPp5VUMeETGC">1</div><div class="stat-label" data-page-node-id="AWDzMmrUQAfCDLbijZp9Q8">身体档案</div></div>
+        <div class="stat" data-page-node-id="Ys8wKkTsjLOUOr0sMYGzLL"><div class="stat-num" data-page-node-id="zpAcc5hKbjnqKzNthpmH2j">1</div><div class="stat-label" data-page-node-id="rcd0pGjezdn021BuYUvgus">训练计划</div></div>
+        <div class="stat" data-page-node-id="o3dAUNtj1Z2kI4DeopsCB7"><div class="stat-num" data-page-node-id="nHU7LZvpv12AELD3NfmGlf">0</div><div class="stat-label" data-page-node-id="LPxicIJmkPXrGqIHZcGxFk">体态分析</div></div>
+        <div class="stat" data-page-node-id="S0eLrXltL8m6TK2YiOlvtt"><div class="stat-num" data-page-node-id="gZsBbfBtDPoRZiuhMSDPph">3</div><div class="stat-label" data-page-node-id="ijDnH5UIN8zIm5q0EKk9Kk">打卡次数</div></div>
+      </div>
+    </div>
+    <div class="section" data-page-node-id="7YDVlgUncVHmUk0qhpovEf">
+      <div class="sec-title" data-page-node-id="TVgiC1lBCoVRFALry7bevX">功能</div>
+      <div class="menu" data-page-node-id="ICEPRpBBHlqyz1AJ3LcRN6">
+        <div class="menu-item" data-page-node-id="4yaV5wefd6N5OHCIYsh18Y"><span data-page-node-id="bFKgcdp1k25tBT8nblv28Y">身体数据与训练诉求</span><span class="menu-arrow" data-page-node-id="rESFxIwcWTlNFdRNF6YVyB">›</span></div>
+        <div class="menu-item" data-page-node-id="wcIBeQMtn5ec7TQdyuy85O"><span data-page-node-id="KIPLWjNMVTJgdL5NBy4GbS">体态与效果分析</span><span class="menu-arrow" data-page-node-id="bqkPMA8NBR9N6Dm22r2yJq">›</span></div>
+        <div class="menu-item" data-page-node-id="neLZRRXzKrlRssWxT1wwgr"><span data-page-node-id="OtecMyELXpe1GIQ3rqdf8D">生成训练计划</span><span class="menu-arrow" data-page-node-id="y1lJFwBfmlFHtgvATjEiGh">›</span></div>
+        <div class="menu-item" data-page-node-id="NDhn3XGUN0OdIqKe9NeJbC"><span data-page-node-id="U2ZGbsbxw1fDZU6tnnArvT">我的计划</span><span class="menu-arrow" data-page-node-id="9UqRrAgFIpPCnZUv4SstwV">›</span></div>
+        <div class="menu-item" data-page-node-id="2twIuA583gHI5hQXUxMB44"><span data-page-node-id="mGHySr3u7Sj8x05Yu5qo76">消息中心</span><span class="menu-arrow" data-page-node-id="d6oGjC5gHl5uojpAD654zq">›</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabbar" data-page-node-id="4lgBcGdR4DHBqI25uz7Ygg">
+    <div class="tab active" data-page="today" data-page-node-id="C7m7zN2zLjPdDjBNSGg8j2"><div class="tab-icon" data-page-node-id="OsyaLe6C3dzZKxG2wvQTGl">▦</div><div data-page-node-id="nggag8nbfPR9w76YL12X2c">今日</div></div>
+    <div class="tab" data-page="community" data-page-node-id="MLaDVE2gXktgLn3ORiqaDQ"><div class="tab-icon" data-page-node-id="4Q4XOwZnlxptCdQEjgOt1r">◉</div><div data-page-node-id="q35ZEyWtoZGfTHOrrzGxrs">社区</div></div>
+    <div class="tab" data-page="exercises" data-page-node-id="erhYtag4gGvqYwh37HyGjG"><div class="tab-icon" data-page-node-id="KjerH7wSUOSu0PBN6J4vFw">▤</div><div data-page-node-id="Nd9KEBjh54HrKscsrLwA4q">动作库</div></div>
+    <div class="tab" data-page="profile" data-page-node-id="aElpIGMDRBBWLEZdxQHZrH"><div class="tab-icon" data-page-node-id="03iLvM77WZkyleQLd9eeXy">◐</div><div data-page-node-id="EYp0i8oQeOlF01zUVjYBI0">我的</div></div>
+  </div>
+</div>
+
+<script>
+var exercises=[
+  ['杠铃卧推','胸','杠铃','中级'],['上斜哑铃卧推','胸','哑铃','中级'],['绳索夹胸','胸','绳索','初级'],['俯卧撑','胸','自重','初级'],
+  ['引体向上','背','自重','高级'],['高位下拉','背','器械','初级'],['杠铃划船','背','杠铃','中级'],['坐姿绳索划船','背','绳索','初级'],
+  ['哑铃推举','肩','哑铃','中级'],['侧平举','肩','哑铃','初级'],['面拉','肩','绳索','初级'],['俯身飞鸟','肩','哑铃','中级'],
+  ['杠铃深蹲','腿','杠铃','中级'],['传统硬拉','腿','杠铃','高级'],['腿举','腿','器械','初级'],['保加利亚分腿蹲','腿','哑铃','中级'],
+  ['杠铃弯举','手臂','杠铃','初级'],['锤式弯举','手臂','哑铃','初级'],['绳索下压','手臂','绳索','初级'],
+  ['平板支撑','核心','自重','初级'],['悬垂举腿','核心','自重','高级'],['卷腹','核心','自重','初级']
+];
+var cats=['全部','胸','背','肩','腿','手臂','核心'];
+var currentCat='全部';
+function renderCats(){
+  var box=document.getElementById('cats');box.innerHTML='';
+  cats.forEach(function(c){
+    var d=document.createElement('div');d.className='cat'+(c===currentCat?' active':'');d.textContent=c;
+    d.onclick=function(){currentCat=c;renderCats();renderEx()};box.appendChild(d);
+  });
+}
+function renderEx(){
+  var list=exercises.filter(function(e){return currentCat==='全部'||e[1]===currentCat});
+  document.getElementById('ex-title').textContent=(currentCat==='全部'?'全部':currentCat+'部')+'动作';
+  var box=document.getElementById('ex-list');box.innerHTML='';
+  list.forEach(function(e,i){
+    var d=document.createElement('div');d.className='ex-item';
+    d.innerHTML='<div class="ex-index">'+(i+1<10?'0':'')+(i+1)+'</div><div class="ex-main"><div class="ex-name">'+e[0]+'</div><div class="ex-meta">'+e[1]+' · '+e[2]+' · '+e[3]+'</div></div><div class="ex-arrow">›</div>';
+    box.appendChild(d);
+  });
+}
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick=function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
+    document.querySelectorAll('.page').forEach(function(x){x.classList.remove('active')});
+    t.classList.add('active');
+    document.getElementById('page-'+t.dataset.page).classList.add('active');
+    window.scrollTo(0,0);
+  };
+});
+renderCats();renderEx();
+</script>
+</body>
+</html>

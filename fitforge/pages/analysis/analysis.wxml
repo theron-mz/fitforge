@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="an-hero">
+    <view class="an-title">体态 <text class="acid">分析</text></view>
+    <view class="an-desc">上传照片，结合身体数据 AI 评估训练效果</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">选择照片部位</view>
+    <view class="chips">
+      <view class="chip {{photoType === item ? 'chip-active' : ''}}" wx:for="{{photoTypes}}" wx:key="*this" data-v="{{item}}" bindtap="onPhotoType">{{item}}</view>
+    </view>
+    <view class="photo-box" bindtap="choosePhoto" wx:if="{{!photoPath}}">
+      <view class="photo-plus">+</view>
+      <view class="photo-label">点击上传{{photoType}}照片</view>
+      <view class="muted photo-hint">建议正面自然站立、光线充足</view>
+    </view>
+    <view class="photo-preview" wx:else>
+      <image src="{{photoPath}}" mode="aspectFit" />
+      <view class="photo-change" bindtap="choosePhoto">重新选择</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="btn btn-primary" bindtap="analyze" disabled="{{analyzing}}">{{analyzing ? 'AI 分析中…' : '开始分析'}}</view>
+    <view class="disclaimer">分析结果仅供参考，不构成医学诊断。如有疼痛请就医。</view>
+  </view>
+
+  <view class="section" wx:if="{{result}}">
+    <view class="section-title">分析结果</view>
+    <view class="result-card">
+      <view class="score-row">
+        <view class="score-num">{{result.score}}</view>
+        <view class="score-info">
+          <view class="score-label">综合评分</view>
+          <view class="score-bmi">BMI {{result.bmi || '--'}}</view>
+        </view>
+      </view>
+      <view class="result-summary">{{result.summary}}</view>
+      <view class="result-block" wx:if="{{result.posture.length}}">
+        <view class="rb-title">体态观察</view>
+        <view class="rb-item" wx:for="{{result.posture}}" wx:key="category">
+          <text class="rb-tag">{{item.category}}</text>
+          <text class="rb-text">{{item.detail}}</text>
+        </view>
+      </view>
+      <view class="result-block" wx:if="{{result.advice.length}}">
+        <view class="rb-title">训练建议</view>
+        <view class="rb-advice" wx:for="{{result.advice}}" wx:for-item="adv" wx:key="*this">· {{adv}}</view>
+      </view>
+      <view class="result-caution" wx:if="{{result.caution}}">⚠ {{result.caution}}</view>
+      <view class="btn btn-ghost result-plan" bindtap="goPlan">据此生成训练计划 →</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">历史分析</view>
+    <view class="state" wx:if="{{!history.length}}"><view>暂无历史记录</view></view>
+    <view class="history-item" wx:for="{{history}}" wx:key="id">
+      <view class="hi-type">{{item.photo_type}} · {{item.score || '--'}} 分</view>
+      <view class="hi-time">{{item.timeText}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+@import "../../app.wxss";
+
+.ex-hero {
+    padding: 40rpx 32rpx 32rpx;
+    border-bottom: 1rpx solid var(--line);
+    background: linear-gradient(120deg, #16191d, #0b0c0e);
+}
+.ex-title { font-size: 40rpx; font-weight: 900; letter-spacing: 1rpx; }
+.ex-sub { margin-top: 10rpx; font-size: 24rpx; color: var(--muted); }
+
+.cats {
+    display: flex; flex-wrap: wrap; gap: 12rpx;
+    padding: 28rpx 32rpx 0;
+}
+.cat {
+    padding: 12rpx 24rpx; font-size: 26rpx;
+    color: var(--muted); background: var(--panel);
+    border: 1rpx solid var(--line);
+}
+.cat-active {
+    color: #0b0c0e; background: var(--acid);
+    border-color: var(--acid); font-weight: 800;
+}
+
+.ex-item {
+    display: flex; align-items: center; gap: 20rpx;
+    background: var(--panel); border: 1rpx solid var(--line);
+    padding: 24rpx 28rpx; margin-bottom: 14rpx;
+}
+.ex-item:active { border-color: var(--acid); }
+.ex-index { font-size: 32rpx; font-weight: 900; color: var(--acid); font-family: monospace; }
+.ex-main { flex: 1; }
+.ex-name { font-size: 30rpx; font-weight: 700; }
+.ex-meta { margin-top: 8rpx; font-size: 22rpx; color: var(--muted); }
+.ex-arrow { font-size: 40rpx; color: var(--muted); }

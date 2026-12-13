@@ -1,0 +1,125 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-brand">
+      <view class="brand-mark"></view>
+      <view>
+        <view class="brand-name">FITFORGE</view>
+        <view class="brand-sub">TRAIN · TRACK · TRANSFORM</view>
+      </view>
+    </view>
+    <view class="hero-title">今天，<text class="accent">练起来</text></view>
+    <view class="hero-desc" wx:if="{{greeting}}">{{greeting}}</view>
+    <view class="hero-desc" wx:else>记录身体数据，生成专属计划，向更强的自己进发。</view>
+  </view>
+
+  <!-- 未登录 -->
+  <view class="section" wx:if="{{authState === 'signed-out'}}">
+    <view class="login-intro">
+      <view class="login-intro-title">加入铁馆</view>
+      <view class="login-intro-desc">登录后可保存身体数据、生成计划、参与社区打卡。</view>
+    </view>
+    <login-panel bind:signedin="onSignedIn" />
+  </view>
+
+  <!-- 加载中 -->
+  <view class="state" wx:elif="{{authState === 'checking'}}">
+    <view class="state-title">正在同步</view>
+    <view>载入你的训练数据…</view>
+  </view>
+
+  <block wx:else>
+    <!-- 数据仪表盘 -->
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">身体数据</view>
+        <view class="section-more" bindtap="goEditProfile">编辑 ›</view>
+      </view>
+      <view class="metrics" wx:if="{{profile}}">
+        <view class="metric">
+          <view class="metric-num">{{profile.weight || '--'}}</view>
+          <view class="metric-unit">kg 体重</view>
+        </view>
+        <view class="metric">
+          <view class="metric-num">{{profile.height || '--'}}</view>
+          <view class="metric-unit">cm 身高</view>
+        </view>
+        <view class="metric metric-acid">
+          <view class="metric-num">{{bmi || '--'}}</view>
+          <view class="metric-unit">BMI 指数</view>
+        </view>
+      </view>
+      <view class="data-empty card" wx:else bindtap="goEditProfile">
+        <view class="data-empty-title">还没有身体数据</view>
+        <view class="muted">点击录入身高体重，建立你的训练档案 →</view>
+      </view>
+      <view class="profile-strip" wx:if="{{profile}}">
+        <text class="tag" wx:if="{{profile.goal}}">目标 {{profile.goal}}</text>
+        <text class="tag tag-muted" wx:if="{{profile.weekly_days}}">每周 {{profile.weekly_days}} 练</text>
+        <text class="tag tag-muted" wx:if="{{profile.intensity}}">{{profile.intensity}}强度</text>
+        <text class="tag tag-muted" wx:if="{{profile.injury === '有'}}">有伤病史</text>
+      </view>
+    </view>
+
+    <!-- 今日训练计划 -->
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">今日计划</view>
+        <view class="section-more" bindtap="goPlans">全部 ›</view>
+      </view>
+      <view class="plan-card" wx:if="{{latestPlan}}" bindtap="goPlanDetail" data-id="{{latestPlan.id}}">
+        <view class="plan-top">
+          <view class="plan-badge">PLAN</view>
+          <view class="plan-title">{{latestPlan.title}}</view>
+        </view>
+        <view class="plan-meta">{{latestPlan.goal || '综合训练'}} · {{latestPlan.days_per_week || 0}} 天/周 · {{latestPlan.weeks || 4}} 周</view>
+        <view class="plan-overview" wx:if="{{latestPlanOverview}}">{{latestPlanOverview}}</view>
+        <view class="plan-action">查看今日训练 →</view>
+      </view>
+      <view class="empty-plan card" wx:else bindtap="goPlanGenerate">
+        <view class="empty-plan-icon">+</view>
+        <view class="empty-plan-title">生成我的训练计划</view>
+        <view class="muted">根据你的目标与时间，AI 定制每周安排</view>
+      </view>
+    </view>
+
+    <!-- 今日打卡 -->
+    <view class="section" wx:if="{{latestPlan}}">
+      <view class="checkin-bar">
+        <view class="checkin-info">
+          <view class="checkin-title">今日打卡</view>
+          <view class="checkin-desc">已完成 {{todayCheckins}} 次训练记录</view>
+        </view>
+        <view class="btn btn-primary checkin-btn" bindtap="doCheckin">打卡</view>
+      </view>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="section">
+      <view class="section-title">快速入口</view>
+      <view class="entry-grid">
+        <view class="entry" bindtap="goAnalysis">
+          <view class="entry-icon">◈</view>
+          <view class="entry-name">体态分析</view>
+          <view class="entry-desc">照片 + 数据评估</view>
+        </view>
+        <view class="entry" bindtap="goCommunity">
+          <view class="entry-icon">◉</view>
+          <view class="entry-name">训练社区</view>
+          <view class="entry-desc">分享与打卡</view>
+        </view>
+        <view class="entry" bindtap="goExercises">
+          <view class="entry-icon">▤</view>
+          <view class="entry-name">动作库</view>
+          <view class="entry-desc">标准动作查询</view>
+        </view>
+        <view class="entry" bindtap="goMessages">
+          <view class="entry-icon">✦</view>
+          <view class="entry-name">消息</view>
+          <view class="entry-desc">系统与互动</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="footer-note">IRON IS HONEST · 铁不会骗你</view>
+  </block>
+</view>

@@ -1,0 +1,63 @@
+<view class="page">
+  <!-- 列表模式 -->
+  <block wx:if="{{mode === 'list'}}">
+    <view class="pd-hero">
+      <view class="pd-title">我的<text class="acid">计划</text></view>
+      <view class="pd-desc">共 {{plans.length}} 份训练计划</view>
+    </view>
+    <view class="section">
+      <view class="state" wx:if="{{!plans.length}}"><view>暂无计划</view></view>
+      <view class="plan-item" wx:for="{{plans}}" wx:key="id" bindtap="openPlan" data-id="{{item.id}}">
+        <view class="pi-top">
+          <view class="pi-title">{{item.title}}</view>
+          <view class="pi-del" catchtap="delPlan" data-id="{{item.id}}">删除</view>
+        </view>
+        <view class="pi-meta">{{item.goal || '综合'}} · {{item.days_per_week || 0}} 天/周 · {{item.weeks || 4}} 周</view>
+        <view class="pi-time">{{item.timeText}}</view>
+      </view>
+      <view class="btn btn-ghost new-plan" bindtap="goGenerate">+ 生成新计划</view>
+    </view>
+  </block>
+
+  <!-- 详情模式 -->
+  <block wx:else>
+    <view class="pd-hero" wx:if="{{plan}}">
+      <view class="pd-title">{{plan.title}}</view>
+      <view class="pd-desc">{{plan.goal || '综合训练'}} · {{plan.days_per_week || 0}} 天/周 · {{plan.weeks || 4}} 周</view>
+    </view>
+    <view class="state" wx:if="{{loading}}"><view>载入计划中…</view></view>
+    <view class="state state-error" wx:elif="{{!plan}}">
+      <view class="state-title">计划不存在</view>
+      <view>该计划可能已被删除</view>
+    </view>
+    <block wx:else>
+      <view class="section">
+        <view class="card overview">{{plan.overview || '按以下安排坚持训练，逐步提升训练量。'}}</view>
+      </view>
+      <view class="section" wx:for="{{plan.days}}" wx:for-item="day" wx:for-index="di" wx:key="di">
+        <view class="day-head">
+          <view class="day-badge">DAY {{di + 1}}</view>
+          <view class="day-name">{{day.day || ('第' + (di + 1) + '天')}}</view>
+        </view>
+        <view class="focus">重点：{{day.focus || '综合训练'}}</view>
+        <view class="move" wx:for="{{day.moves}}" wx:for-item="move" wx:for-index="mi" wx:key="mi">
+          <view class="move-index">{{mi + 1 < 10 ? '0' : ''}}{{mi + 1}}</view>
+          <view class="move-main">
+            <view class="move-name">{{move.name}}</view>
+            <view class="move-meta">{{move.sets}} × {{move.reps}} · 休息 {{move.rest}}</view>
+            <view class="move-tip" wx:if="{{move.tip}}">要点：{{move.tip}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="section" wx:if="{{plan.notes && plan.notes.length}}">
+        <view class="section-title">训练提示</view>
+        <view class="card">
+          <view class="note" wx:for="{{plan.notes}}" wx:for-item="note" wx:key="*this">· {{note}}</view>
+        </view>
+      </view>
+      <view class="section">
+        <view class="btn btn-primary" bindtap="checkin">完成训练 · 打卡</view>
+      </view>
+    </block>
+  </block>
+</view>

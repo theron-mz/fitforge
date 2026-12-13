@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="msg-hero">
+    <view class="msg-title">消息 <text class="acid">CENTER</text></view>
+    <view class="msg-desc">系统通知与训练提醒</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">系统消息</view>
+    <view class="msg-item" wx:for="{{messages}}" wx:key="id">
+      <view class="msg-icon">{{item.icon}}</view>
+      <view class="msg-body">
+        <view class="msg-top">
+          <view class="msg-name">{{item.title}}</view>
+          <view class="msg-time">{{item.time}}</view>
+        </view>
+        <view class="msg-text">{{item.text}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="card empty-tip">
+      <view class="et-title">暂无更多互动消息</view>
+      <view class="muted">去社区发布动态、互相鼓励吧</view>
+      <view class="btn btn-ghost et-btn" bindtap="goCommunity">前往社区</view>
+    </view>
+  </view>
+</view>

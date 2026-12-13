@@ -1,0 +1,70 @@
+<view class="page">
+  <block wx:if="{{mode === 'create'}}">
+    <view class="ed-hero">
+      <view class="ed-title">分享<text class="acid">动作</text></view>
+      <view class="ed-desc">把你觉得好用的动作加入动作库</view>
+    </view>
+    <view class="section">
+      <view class="form-card">
+        <view class="field">
+          <view class="field-label">动作名称 *</view>
+          <input class="input" placeholder="如：绳索面拉" value="{{form.name}}" data-k="name" bindinput="onInput" />
+        </view>
+        <view class="field">
+          <view class="field-label">训练部位 *</view>
+          <view class="chips">
+            <view class="chip {{form.category === item ? 'chip-active' : ''}}" wx:for="{{categories}}" wx:key="*this" data-k="category" data-v="{{item}}" bindtap="onChip">{{item}}</view>
+          </view>
+        </view>
+        <view class="field-row">
+          <view class="field field-half">
+            <view class="field-label">器械</view>
+            <input class="input" placeholder="如：哑铃" value="{{form.equipment}}" data-k="equipment" bindinput="onInput" />
+          </view>
+          <view class="field field-half">
+            <view class="field-label">难度</view>
+            <view class="chips">
+              <view class="chip chip-sm {{form.difficulty === item ? 'chip-active' : ''}}" wx:for="{{levels}}" wx:key="*this" data-k="difficulty" data-v="{{item}}" bindtap="onChip">{{item}}</view>
+            </view>
+          </view>
+        </view>
+        <view class="field">
+          <view class="field-label">动作说明</view>
+          <textarea class="textarea" placeholder="动作怎么做、刺激哪块肌肉" value="{{form.description}}" data-k="description" bindinput="onInput" />
+        </view>
+        <view class="field">
+          <view class="field-label">要点提示</view>
+          <textarea class="textarea" placeholder="常见错误、注意事项" value="{{form.tips}}" data-k="tips" bindinput="onInput" />
+        </view>
+      </view>
+    </view>
+    <view class="section">
+      <view class="btn btn-primary" bindtap="submit">提交动作</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="state" wx:if="{{loading}}"><view>载入中…</view></view>
+    <view class="state" wx:elif="{{!exercise}}">
+      <view class="state-title">动作不存在</view>
+    </view>
+    <block wx:else>
+      <view class="ed-hero">
+        <view class="ed-badge">{{exercise.category}}</view>
+        <view class="ed-title-detail">{{exercise.name}}</view>
+        <view class="ed-meta">{{exercise.equipment || '无器械'}} · {{exercise.difficulty || '不限难度'}}</view>
+      </view>
+      <view class="section">
+        <view class="section-title">动作说明</view>
+        <view class="card detail-text">{{exercise.description || '暂无说明'}}</view>
+      </view>
+      <view class="section" wx:if="{{exercise.tips}}">
+        <view class="section-title">要点提示</view>
+        <view class="card detail-text tips">{{exercise.tips}}</view>
+      </view>
+      <view class="section" wx:if="{{exercise.owner_name}}">
+        <view class="contributor">贡献者：{{exercise.owner_name}}</view>
+      </view>
+    </block>
+  </block>
+</view>

@@ -1,0 +1,9 @@
+@import "../../app.wxss";
+
+.login-hero {
+    padding: 64rpx 32rpx 48rpx;
+    border-bottom: 1rpx solid var(--line);
+}
+.lh-title { margin-top: 28rpx; font-size: 48rpx; font-weight: 900; }
+.lh-desc { margin-top: 14rpx; font-size: 26rpx; color: var(--muted); }
+.login-foot { margin-top: 60rpx; text-align: center; font-size: 22rpx; letter-spacing: 4rpx; color: #4a4f57; }
