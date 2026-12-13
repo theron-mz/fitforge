@@ -1,6 +1,0 @@
-{
-  "name": "@tencent-ai/workbuddy-cloud-sdk",
-  "version": "0.1.4",
-  "main": "miniprogram.js",
-  "miniprogram": "miniprogram.js"
-}
